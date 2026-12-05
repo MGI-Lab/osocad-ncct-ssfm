@@ -1,0 +1,12 @@
+model,internal_validation_auc_pct,external1_auc_pct,external2_auc_pct,external_combined_auc_pct,prospective_auc_pct,real_world_auc_pct,parameters_m,training_hours
+Proposed method,88.3,83.9,83.6,83.7,89.1,85.7,88.8,0.84
+"ResNet-50, mean pooling",87.1,78.4,75.6,77.2,87.1,82.4,23.9,1.61
+"ConvNeXt-T, mean pooling",87.2,76.4,78.3,77.4,86.6,82.6,28.0,1.09
+ConvNeXt-T,88.4,80.4,78.9,80.0,87.0,83.8,31.0,1.28
+Swin-T,88.4,82.1,80.2,81.6,88.0,84.1,30.7,1.43
+ImageNet ViT-B/16,87.8,78.1,76.0,76.7,87.1,83.1,88.9,3.56
+AugReg ViT-B/16,87.9,80.4,77.7,79.3,88.4,84.9,88.9,1.74
+DeiT III ViT-B/16,87.3,77.5,75.8,77.1,86.7,83.4,88.9,1.84
+MAE ViT-B/16,87.6,77.9,73.6,76.5,87.8,82.3,88.9,2.26
+DINOv2 ViT-B/14,88.1,82.2,80.4,81.8,88.8,85.5,89.7,2.32
+DINOv3 ViT-B/16,87.1,80.6,79.2,80.1,87.5,83.5,88.8,3.46

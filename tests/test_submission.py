@@ -73,18 +73,19 @@ class DisplayTests(unittest.TestCase):
     def test_modified_value_changes_both_displays(self):
         tables = builder.read_tables(ROOT)
         before_html, before_md = builder.render_index(tables), builder.generated_section(tables)
-        tables['table1_ai_performance.csv'][1][1] = '0.000 (0.000 - 0.000)'
+        tables['primary.csv'][1][3] = '0.0000 (0.000–0.000)'
         self.assertNotEqual(before_html, builder.render_index(tables))
         self.assertNotEqual(before_md, builder.generated_section(tables))
 
     def test_rejects_ragged_csv(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root/'paper_plots').mkdir()
+            table_dir = root / 'paper_plots' / 'tables'
+            table_dir.mkdir(parents=True)
             for name in builder.TABLES:
-                shutil.copyfile(ROOT/'paper_plots'/name, root/'paper_plots'/name)
-            path = root/'paper_plots/table1_ai_performance.csv'
-            path.write_text('Metric,Value\nSynthetic\n')
+                shutil.copyfile(ROOT/'paper_plots'/'tables'/name, table_dir/name)
+            path = table_dir / 'primary.csv'
+            path.write_text('cohort,n,positive,metric,value,lower_95,upper_95\ninternal,10,2,auc\n')
             with self.assertRaises(ValueError):
                 builder.read_tables(root)
 
@@ -112,7 +113,7 @@ class FrozenBundleNegativeTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
-        for directory in ['paper_plots', 'models']:
+        for directory in ['paper_plots']:
             shutil.copytree(ROOT / directory, self.root / directory)
         code = self.root / 'code/plotting'
         code.mkdir(parents=True)

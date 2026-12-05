@@ -1,0 +1,7 @@
+model,external1_auc_pct,external2_auc_pct,external_combined_auc_pct,prospective_auc_pct,real_world_auc_pct,parameters_m,training_hours
+"Standard, medical",80.0,80.2,80.2,87.8,84.8,88.8,4.74
+"Standard, random",55.9,53.2,55.1,57.3,57.5,88.8,4.83
+"Mean pooling, medical",76.5,77.2,76.7,86.8,83.5,85.8,2.03
+"Mean pooling, random",59.5,55.4,56.9,65.6,65.0,85.8,4.03
+"Extended training, medical",80.1,79.1,79.9,87.3,84.8,88.8,4.56
+"Extended training, random",60.4,57.6,58.4,69.6,66.3,88.8,8.30

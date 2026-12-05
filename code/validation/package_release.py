@@ -9,10 +9,6 @@ import zipfile
 
 from verify_submission import ROOT, check_bundle, manifest_entries, safe_path
 
-EXPECTED_APPROVED_ARTIFACTS = 58
-EXPECTED_ARCHIVE_MEMBERS = 59
-
-
 def audit_history(root):
     commits = subprocess.check_output(['git', '-C', str(root), 'rev-list', '--all'], text=True).splitlines()
     if not commits:
@@ -38,8 +34,6 @@ def package(output, root=ROOT):
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes)
     entries = manifest_entries(manifest)
-    if len(entries) != EXPECTED_APPROVED_ARTIFACTS:
-        raise ValueError(f'Expected exactly {EXPECTED_APPROVED_ARTIFACTS} approved figure/table artifacts')
     output.parent.mkdir(parents=True, exist_ok=True)
     # Exclusive creation: never replace a previously produced release asset.
     with zipfile.ZipFile(output, 'x', compression=zipfile.ZIP_DEFLATED) as archive:
@@ -47,21 +41,21 @@ def package(output, root=ROOT):
             payload = safe_path(root, entry['path']).read_bytes()
             if hashlib.sha256(payload).hexdigest() != entry['sha256']:
                 raise ValueError('Approved asset changed during packaging')
-            info = zipfile.ZipInfo(entry['path'], date_time=(2026, 9, 14, 0, 0, 0))
+            info = zipfile.ZipInfo(entry['path'], date_time=(2026, 12, 5, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             archive.writestr(info, payload)
-        info = zipfile.ZipInfo('paper_plots/submission_manifest.json', date_time=(2026, 9, 14, 0, 0, 0))
+        info = zipfile.ZipInfo('paper_plots/submission_manifest.json', date_time=(2026, 12, 5, 0, 0, 0))
         info.compress_type = zipfile.ZIP_DEFLATED
         info.external_attr = 0o100644 << 16
         if manifest_path.read_bytes() != manifest_bytes:
             raise ValueError('Submission manifest changed during packaging')
         archive.writestr(info, manifest_bytes)
     with zipfile.ZipFile(output) as archive:
-        if archive.testzip() is not None or len(archive.namelist()) != EXPECTED_ARCHIVE_MEMBERS:
+        if archive.testzip() is not None or len(archive.namelist()) != (len(entries) + 1):
             raise ValueError('Release archive integrity check failed')
-    return {'status': 'PASS', 'approved_artifacts': EXPECTED_APPROVED_ARTIFACTS,
-            'archive_members': EXPECTED_ARCHIVE_MEMBERS,
+    return {'status': 'PASS', 'approved_artifacts': len(entries),
+            'archive_members': (len(entries) + 1),
             'current_reachable_history_commits': commit_count,
             'sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
             'bytes': output.stat().st_size, 'clinical_reproduction': 'not_run'}

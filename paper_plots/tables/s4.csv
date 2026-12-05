@@ -1,0 +1,13 @@
+model,internal_test_auc_pct,external1_auc_pct,external2_auc_pct,external_combined_auc_pct,prospective_auc_pct,real_world_auc_pct,parameters_m,training_hours
+"iMed ViT-B/16, reference",89.5,79.2,80.0,79.5,88.9,84.4,88.8,1.47
+"ImageNet ViT-B/16, reference",87.6,78.5,78.1,78.1,90.1,83.6,88.9,1.25
+"Random ViT-B/16, reference",61.3,54.5,53.7,55.3,54.7,50.8,88.8,1.47
+"SuPreM, fixed and tuned",84.1,78.3,77.6,77.9,81.0,78.1,42.9,2.73
+"VoCo, fixed",82.2,78.4,75.7,77.7,82.7,79.2,53.5,2.53
+"VoCo, tuned",82.3,79.9,78.3,79.7,82.9,80.6,53.5,2.53
+"Merlin, fixed and tuned",83.3,79.9,79.2,79.8,84.0,80.4,117.9,4.10
+"CT-FM, fixed and tuned",80.3,73.2,75.8,74.5,79.5,74.6,77.9,0.99
+"CT-FM, random, fixed and tuned",64.7,53.9,56.7,55.8,60.6,58.5,77.9,1.00
+"SwinUNETR, fixed and tuned",63.5,52.3,51.2,52.9,61.4,56.7,8.3,1.93
+"SwinUNETR, random, fixed",64.8,54.2,56.0,55.4,58.4,58.2,8.3,1.89
+"SwinUNETR, random, tuned",62.2,51.8,55.6,53.7,57.7,56.5,8.3,1.94

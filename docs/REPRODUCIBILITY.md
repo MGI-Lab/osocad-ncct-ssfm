@@ -1,147 +1,37 @@
-# Reproducibility scope
+# Reproducing the revised manuscript results
 
-The repository separates approved publication outputs from local reanalysis.
-This prevents a new bootstrap run or an older workbook from silently replacing
-the submission tables.
+The [v2 model guide](VIT_BASE.md) covers loading the classifier, preparing cardiac-region inputs, training with the medical encoder and evaluating an authorized local dataset.
 
-## What the public bundle check verifies
+## Reported classifier
 
-Run these commands from the repository root with Python 3.10 or later:
+The slice encoder was initialized with self-supervised iMedImage ViT-Base/16 weights. Downstream training combined cross-entropy on CCTA labels (weight 0.35) with a soft-target loss on the training records (weight 0.65, temperature 2). Single-view inference requires only the final classifier. A new hard-label-only run uses a different training objective.
+
+The reported checkpoint was trained with seed 17. Within this run, epoch 6 of 11 had the highest AUC on the 513-participant internal validation cohort. The training cohort comprised 2,056 participants for reporting and scoring, with 2,055 records used for fitting. The external cohort had informed earlier model development and selection of the reported model. External comparisons are exploratory.
+
+## Clinical and benchmark tables
+
+| Files under [paper_plots/tables](../paper_plots/tables) | Contents |
+| --- | --- |
+| [primary.csv](../paper_plots/tables/primary.csv) | Seven cohort summaries with denominators, point estimates and confidence intervals |
+| [cac_auc.csv](../paper_plots/tables/cac_auc.csv), [cac_fixed.csv](../paper_plots/tables/cac_fixed.csv), [cac_paired.csv](../paper_plots/tables/cac_paired.csv) | Discrimination, threshold metrics and paired comparisons with gated and non-gated Agatston scores |
+| [cac_matched.csv](../paper_plots/tables/cac_matched.csv) | Sensitivity at matched specificity |
+| [table3.csv](../paper_plots/tables/table3.csv) | Main comparisons with supervised and self-supervised encoders |
+| [s1.csv](../paper_plots/tables/s1.csv), [s1_paired_auc.csv](../paper_plots/tables/s1_paired_auc.csv), [s2.csv](../paper_plots/tables/s2.csv) | Matched medical versus random initialization, paired AUC differences, and frozen-encoder comparisons |
+| [s3.csv](../paper_plots/tables/s3.csv), [s4.csv](../paper_plots/tables/s4.csv) | Architecture and pretraining comparisons, including the separate CT-specific comparison and downstream training costs |
+
+AUCs in the primary clinical table are fractions. Table 3 and S1–S4 report AUCs as percentages. The two external sites are also reported as one pooled cohort. AUC intervals and paired AUC comparisons used DeLong's method. Binary-metric intervals used 1,000 percentile-bootstrap resamples. Sensitivity and specificity comparisons used exact McNemar tests. Paired NPV differences used 10,000 bootstrap resamples. Pooled external resampling was stratified by center.
+
+Table 3 and S3 report one primary checkpoint and comparator means over three seeds. S4 compares CT models on their common subset, including 1,730 training records, 747 pooled external participants, 402 prospective participants and 2,387 real-world participants. The reference row for this comparison is in S4. Training time is the duration of downstream training and validation for the stated run or runs.
+
+## Public figures and local reanalysis
+
+Figure 2a–f covers the model's diagnostic performance. Figure 3a–f compares the model with calcium scoring in the pooled external, prospective and real-world cohorts. Extended Data Figure 2a–d shows score distributions by CCTA status. The [figure directory](../paper_plots) contains each public panel as PNG, PDF and SVG. Public ROC curves and score distributions use [grouped score counts](../paper_plots/source_data/score_bins.csv). Their shapes can differ from the manuscript plots drawn from individual scores. Reported AUCs and confidence intervals come from the original participant-level calculations.
+
+Run these commands from the repository root to verify the release files and the two public result displays.
 
 ```bash
 python code/validation/verify_submission.py
 python code/plotting/build_github_english_release.py --check
 ```
 
-No clinical data or model packages are needed. The checks compare file hashes,
-table dimensions, AUC estimates and intervals against the aggregate DeLong
-source, all 24 manuscript comparison displays against their exact statistics,
-and both generated pages against the same two CSVs. They also reject unreviewed
-files in `paper_plots/` and check common private-data extensions and path patterns.
-They are not a substitute for institutional privacy review.
-
-The file manifest records the figures and tables approved for this version.
-Do not regenerate its hashes merely to make a changed file pass. An intentional
-result change needs a new numerical review and an explicit manifest update.
-
-## Statistical contract
-
-| Quantity | Method |
-| --- | --- |
-| AUC 95% CI | Two-sided analytic DeLong, clipped to [0, 1] |
-| Individual sensitivity, specificity, accuracy, balanced accuracy, PPV, NPV 95% CI | Percentile bootstrap, 1,000 replications |
-| AUC comparison on the same patients | Two-sided paired DeLong |
-| Sensitivity comparison | Two-sided exact McNemar among positive cases |
-| Specificity comparison | Two-sided exact McNemar among negative cases |
-| Accuracy comparison, when requested locally | Two-sided exact McNemar on all cases |
-| NPV difference | Paired bootstrap, 10,000 replications; absolute percentage-point difference and two-sided P value |
-
-For pooled external validation, bootstrap sampling preserves each institution's
-sample count. Other validation settings use patient-level resampling. Pairwise
-bootstrap comparisons use the same resampled indices for both models.
-
-The approved manuscript display reports P values of 0.001 or greater to three
-decimal places. Values below 0.001 are shown as `P < 0.001`, followed in the
-text and comparison table by the calculated value in parentheses using
-three-significant-digit scientific notation. The unrounded values are retained
-in `paper_plots/submission_sources/Table3_exact_statistics.csv`. Figure 3b,d,f
-uses compact labels (`P < 0.001`, `P = 0.004` or `P = 0.091`) so that the
-annotations remain legible.
-
-`Table3_exact_statistics.csv` contains all comparisons for the four reported
-metrics, plus the real-world gated-versus-non-gated AUC comparison shown in the
-figure. It does not publish historical Accuracy/PPV comparisons that are outside
-this table's scope. No row is selected by statistical significance.
-
-Some retained panel-level source files also contain Holm-adjusted exploratory
-values. The approved figures and tables display the raw comparisons, not a
-new adjustment applied during this synchronization. Use the exact-statistics
-CSV and `all_cohort_auc_delong.csv` as the structured interfaces; panel-level
-metadata retain their earlier layout-specific fields.
-
-## Frozen outputs versus new local calculations
-
-The public display generator reads only aggregate CSVs. It does not use a
-patient workbook or fit a model. Final panels are approved PNG/PDF/SVG assets,
-not outputs recomputed by that generator.
-
-The local diagnostic-statistics helper uses seed 42 and NumPy's default random
-generator for new binary bootstrap calculations. The same method and replication
-count alone do not guarantee the same bootstrap endpoints: input order, sampling
-implementation, missing-value handling, software version, and RNG state also
-matter. New local calculations must stay in a separate output directory and
-must not be described as exact reproduction of the frozen clinical results
-until they have been checked against the study inputs.
-
-Tests use small, explicitly synthetic fixtures to verify formulas and failure
-paths. Synthetic fixtures are not study observations and are not substituted
-for any publication value.
-
-Run the numerical and bundle regression tests in a separate Python 3.10
-environment:
-
-```bash
-python -m venv .venv-validation
-. .venv-validation/bin/activate
-python -m pip install -r requirements-validation.txt
-python -m unittest discover -s tests -v
-```
-
-These pins cover the validation tests and aggregate Excel export only. They do
-not claim to reconstruct the complete training or GPU inference environment.
-
-## Model software and DICOM handling
-
-Model preprocessing, training and inference were implemented in Python v.3.10.19
-using PyTorch v.2.7.0 and the software packages described in manuscript
-Extended Data Table 3. These model-environment versions are separate from the
-lightweight validation requirements in `requirements-validation.txt`.
-
-Clinical CT images were retrieved from institutional PACS in DICOM format.
-Individual DICOM files were read using pydicom for pixel-data extraction and
-metadata inspection. DICOM series were identified using the GDCM
-series-discovery functions available through SimpleITK, assembled using
-`SimpleITK.ImageSeriesReader`, and written as compressed NIfTI volumes for
-downstream processing. The historical pydicom, SimpleITK and GDCM versions were
-not pinned in the materials available for this repository, so no version numbers
-are inferred here. This technical description does not attribute institutional
-de-identification to those libraries.
-
-## Checkpoint boundary
-
-The packaged `models/best.pth` has the checksum recorded in `MODEL_INDEX.tsv`.
-The recorded internal-validation AUC is 0.8786231884057971 and accuracy is
-0.783625730994152; these round to the approved 0.879 and 78.4%.
-Its metadata identify epoch 14. Structural inspection identifies 16 transformer
-layers and positional embeddings for 32 slices plus the classification token.
-Metadata agreement is not a replay of inference.
-
-This synchronization did not retrain the model, rerun clinical inference, or
-recalculate the frozen clinical bootstrap results. End-to-end reproduction
-requires the authorized input cohort, its labels and ordering, the preprocessing
-pipeline, all inference settings, and the matching environment. The public
-repository does not supply the study patient data or a real-world inference
-configuration. The separate pretrained backbone required by the training code
-is also not bundled.
-
-Do not change weights, thresholds, labels, preprocessing, or prediction files to
-force agreement with a manuscript number. Investigate any mismatch, retain both
-outputs, and document the cause before changing an approved result.
-
-## Panel descriptions
-
-Asset identifiers now match the assembled article.
-
-| Asset | Content |
-| --- | --- |
-| Figure2_A–F | Internal AI ROC, pooled external AI ROC, center-specific performance, prospective AI ROC, real-world AI ROC, and four-cohort performance |
-| Figure3_A–F | External, prospective, and real-world three-model ROC and sensitivity/NPV comparisons |
-| ExtendedDataFigure2_A–D | Internal, pooled external, prospective, and real-world predicted probabilities |
-
-The panels keep the approved sans-serif typography, physical size, plot types,
-colors, axes, legends, and numerical labels. Standalone text follows the final
-composite layout; Extended Data Figure 2d retains the requested `Real world
-(n=2388)` title and uses `Participants` and `Predicted probability` as its axis
-labels. All 16 current panels have PNG previews and editable PDF/SVG versions.
-No case-level source CSV, t-SNE coordinate table, or original study workbook is
-included in this publication bundle.
+After changing the approved aggregate inputs, refresh the displays with `python code/plotting/build_github_english_release.py --write`. The display generator reads aggregate CSV files. Independent reproduction of individual predictions or clinical statistics requires the authorized study inputs. See [availability](AVAILABILITY.md).

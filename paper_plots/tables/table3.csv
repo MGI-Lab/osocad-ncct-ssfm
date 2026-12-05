@@ -1,0 +1,7 @@
+model,external_combined_auc_pct,prospective_auc_pct,real_world_auc_pct
+Proposed method,83.7,89.1,85.7
+"ResNet-50, mean pooling",77.2,87.1,82.4
+ConvNeXt-T,80.0,87.0,83.8
+ImageNet ViT-B/16,76.7,87.1,83.1
+Swin-T,81.6,88.0,84.1
+DINOv2 ViT-B/14,81.8,88.8,85.5

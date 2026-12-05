@@ -1,472 +1,315 @@
 {
-  "schema_version": 1,
-  "source_revision": "2026-09-20-final-p-values-and-methods-sync",
-  "synchronized_on": "2026-09-20",
-  "tables": [
+  "version": "v2.0.0",
+  "assets": [
     {
-      "path": "paper_plots/table1_ai_performance.csv",
-      "sha256": "22c0b0af9d55fed0c286100362fc6fb8a2793154e4f26ef2a5f2c96c2db0861a",
-      "bytes": 1231,
-      "manuscript_table": "Extended Data Table 1"
+      "path": "paper_plots/ExtendedDataFigure2_A.pdf",
+      "sha256": "eebf7a6b3971e3fedcfe196a5caf50d81a23793a2288a1f777f2a3c927f4b713",
+      "bytes": 16868
     },
     {
-      "path": "paper_plots/table2_calcium_comparison.csv",
-      "sha256": "03b5ae82fcde7bed8b9958ab0e06260b2611a0b2010b03f71eb6d930ed395151",
-      "bytes": 1844,
-      "manuscript_table": "Table 2"
+      "path": "paper_plots/ExtendedDataFigure2_A.png",
+      "sha256": "189315dca0115ead2b658a89c8acf083da3a83e0875fe5e2445a30bf416c0a20",
+      "bytes": 57475
+    },
+    {
+      "path": "paper_plots/ExtendedDataFigure2_A.svg",
+      "sha256": "8cb4471e17c3f966d62de158c3dfca0e4dffae142cbfe2f50b623c66774cad06",
+      "bytes": 11378
+    },
+    {
+      "path": "paper_plots/ExtendedDataFigure2_B.pdf",
+      "sha256": "4404c8ce4975540a0216ac1877e0fcd00acd35ae022aabc044286a1fddaabb6b",
+      "bytes": 17042
+    },
+    {
+      "path": "paper_plots/ExtendedDataFigure2_B.png",
+      "sha256": "605af597d1a3f9bbe2545458ce366e2bc507c29aa25a95d481eb490699d432e6",
+      "bytes": 54842
+    },
+    {
+      "path": "paper_plots/ExtendedDataFigure2_B.svg",
+      "sha256": "ab56e9f2cc491fb45f5788d8d0011d788e2f0ace03a0b6dc6656582c451a9ebb",
+      "bytes": 10634
+    },
+    {
+      "path": "paper_plots/ExtendedDataFigure2_C.pdf",
+      "sha256": "507e41edbdde8dda742f7a6d110edebca53d56f3dec79381e8115c4b50b4aae2",
+      "bytes": 16682
+    },
+    {
+      "path": "paper_plots/ExtendedDataFigure2_C.png",
+      "sha256": "a0a4915246de127c6a7fa1d6c8048c03488261f4a1c1c1ff91aa3442f20a2fde",
+      "bytes": 60004
+    },
+    {
+      "path": "paper_plots/ExtendedDataFigure2_C.svg",
+      "sha256": "2a0a1bdd2424ddc88559300781c1785cf6a6df6f2a00bbb71300645a2c3876b0",
+      "bytes": 10650
+    },
+    {
+      "path": "paper_plots/ExtendedDataFigure2_D.pdf",
+      "sha256": "cff29e1f219a47dc5eb268298f629f251cc94a715ae2f93ba31f69fca80102ac",
+      "bytes": 17856
+    },
+    {
+      "path": "paper_plots/ExtendedDataFigure2_D.png",
+      "sha256": "4837a67e9c3887c4402e2a680b3888a04a112f3add2eaa4e84ecc4c291e8b957",
+      "bytes": 62642
+    },
+    {
+      "path": "paper_plots/ExtendedDataFigure2_D.svg",
+      "sha256": "2abd4c1622a4b09d75eb90f1bf9ad515ff4e3c87d2dd65f82add8e45c4805c72",
+      "bytes": 11728
+    },
+    {
+      "path": "paper_plots/Figure2_A.pdf",
+      "sha256": "f6e3c0160eb66902afcd4d312167a1edffee2ebb7189bc6b1a16531c9a2b6c99",
+      "bytes": 17696
+    },
+    {
+      "path": "paper_plots/Figure2_A.png",
+      "sha256": "e20929d01b9fbab1eea11bbdb6360487e1618de976718d9edcf05876321dc413",
+      "bytes": 77589
+    },
+    {
+      "path": "paper_plots/Figure2_A.svg",
+      "sha256": "c76013f80ea26638c579a121d47eb261d1c3ae8bb8c84cdbd2decf833249adfb",
+      "bytes": 11443
+    },
+    {
+      "path": "paper_plots/Figure2_B.pdf",
+      "sha256": "b69879bbca56b3b7bd197f4edf9d877752d26a922185da26c23d7db33777b8d5",
+      "bytes": 18245
+    },
+    {
+      "path": "paper_plots/Figure2_B.png",
+      "sha256": "88bab170993781ae65537a88636b59ee254ce7b0d197123f0c9b4058fcc641ab",
+      "bytes": 78472
+    },
+    {
+      "path": "paper_plots/Figure2_B.svg",
+      "sha256": "521af2e9510f676f44f1dce374b39e589b2bd0afb49ce53bd3a7729197393f60",
+      "bytes": 11442
+    },
+    {
+      "path": "paper_plots/Figure2_C.pdf",
+      "sha256": "eb583d660fe9144a1a9416c79ebc73a59174945832740244e6c7dee78a4bc8a2",
+      "bytes": 17801
+    },
+    {
+      "path": "paper_plots/Figure2_C.png",
+      "sha256": "f3cf86e652205b3c781b3ab58b16b35a10b0a12484bd4a4b2d3a0fbd3aad8150",
+      "bytes": 55239
+    },
+    {
+      "path": "paper_plots/Figure2_C.svg",
+      "sha256": "76da8ca2ef1e3d0216b7a63e01968a2e18f6205110e57b5465f9052fa2153e2c",
+      "bytes": 12699
+    },
+    {
+      "path": "paper_plots/Figure2_D.pdf",
+      "sha256": "a6d5236e571c7d0cb002f0f7ef94b5f2f76a262ee36f70166bb452de7f6b248a",
+      "bytes": 17529
+    },
+    {
+      "path": "paper_plots/Figure2_D.png",
+      "sha256": "fd7bf0e46620f6835ce5fddc95343d43cba3f89e8bbcbdd8aed7888d90c646ea",
+      "bytes": 77509
+    },
+    {
+      "path": "paper_plots/Figure2_D.svg",
+      "sha256": "99d1168e7cae33e56b761b3a0bf9d8656eeecda73dfa0a404eedb2a0e19e07ba",
+      "bytes": 11310
+    },
+    {
+      "path": "paper_plots/Figure2_E.pdf",
+      "sha256": "129f0ce7b9e06a2b3c305e8da16e72bf4c4cea03b3d87b072695a0bc804a80c1",
+      "bytes": 18498
+    },
+    {
+      "path": "paper_plots/Figure2_E.png",
+      "sha256": "fee7377a9e359208957b138d5b4bdef7636e6e34eb7e5bcfcecfa978884e8f4d",
+      "bytes": 77723
+    },
+    {
+      "path": "paper_plots/Figure2_E.svg",
+      "sha256": "31e514ff0ff21897d23fae7bc9ab400b9ea12b0e15e43436bfcacb73cc9fd2bb",
+      "bytes": 11571
+    },
+    {
+      "path": "paper_plots/Figure2_F.pdf",
+      "sha256": "ef687f75f5895101ff9e0f6ba2e67b8a71ac471b9c632b33f545330b1202ff09",
+      "bytes": 19424
+    },
+    {
+      "path": "paper_plots/Figure2_F.png",
+      "sha256": "6809ee94d0591db186575887903d5f6dd9e98174bd5f3867c51f0ddba0f9a17e",
+      "bytes": 61180
+    },
+    {
+      "path": "paper_plots/Figure2_F.svg",
+      "sha256": "c25dd7b9e39fa71165432121af380bf66be237730bd9df3a6b647d197a82f187",
+      "bytes": 18037
+    },
+    {
+      "path": "paper_plots/Figure3_A.pdf",
+      "sha256": "49864588e3f02bee3373fc2c19b43ba5827c5e90fe3f5b2e910397a7ed2f3058",
+      "bytes": 19580
+    },
+    {
+      "path": "paper_plots/Figure3_A.png",
+      "sha256": "14111fc6ec1be3d8864fedaaebf7b9ba507c8ecb1bb63908280c9c315e63ea84",
+      "bytes": 106315
+    },
+    {
+      "path": "paper_plots/Figure3_A.svg",
+      "sha256": "2b365f330dcba5adc5b4c84ad69ae7495999b0fbf9f519cdc7a289bf5f5d6351",
+      "bytes": 14953
+    },
+    {
+      "path": "paper_plots/Figure3_B.pdf",
+      "sha256": "5a9ecf50cab12bc5c11d0bdc2f7cdbc9666fa05242fbf6d83d26e2946b9102e9",
+      "bytes": 15122
+    },
+    {
+      "path": "paper_plots/Figure3_B.png",
+      "sha256": "a920f35ce1a06bb1a4d010289d80c95255f07756a16e8703701a8d60f6d715fb",
+      "bytes": 56750
+    },
+    {
+      "path": "paper_plots/Figure3_B.svg",
+      "sha256": "8da81e12690621911e4a5d25084c0876adcd529fd968ebe3f736571ba21067dc",
+      "bytes": 14519
+    },
+    {
+      "path": "paper_plots/Figure3_C.pdf",
+      "sha256": "689c9224c780e5db5d7d0a5ffc4b2473762251477c13b2ea039ece0ded73ef25",
+      "bytes": 19195
+    },
+    {
+      "path": "paper_plots/Figure3_C.png",
+      "sha256": "119b79dc03d6e58ac294be4af3cf519a7e96b6b52100b2c9339153b807bb1f9b",
+      "bytes": 102352
+    },
+    {
+      "path": "paper_plots/Figure3_C.svg",
+      "sha256": "66b60c9a66cb2ae4c6249d3fe600991fd0f20f0b77f73d52aeedddb09c808495",
+      "bytes": 14691
+    },
+    {
+      "path": "paper_plots/Figure3_D.pdf",
+      "sha256": "c3658238b45da3516334c933a24417a74f9d8c0d6171aff4f94fb056e8e633ae",
+      "bytes": 14927
+    },
+    {
+      "path": "paper_plots/Figure3_D.png",
+      "sha256": "f524f3f22815b603d751965bb9d489457630fc18baf242fa53febeeaaa0ea27d",
+      "bytes": 57865
+    },
+    {
+      "path": "paper_plots/Figure3_D.svg",
+      "sha256": "0e1bda06e903ccb7e516cf7f85b9069429a0cf998a9dab619c224535693b1bfd",
+      "bytes": 14488
+    },
+    {
+      "path": "paper_plots/Figure3_E.pdf",
+      "sha256": "4a7a6036f28a9823425b60fc975cc5b5c82db17f8844edcceb388a688f420fba",
+      "bytes": 19939
+    },
+    {
+      "path": "paper_plots/Figure3_E.png",
+      "sha256": "d28762224344d76df15f1a45e98e2848f4686b35e48ea8611bbbf8ed860bd77c",
+      "bytes": 101060
+    },
+    {
+      "path": "paper_plots/Figure3_E.svg",
+      "sha256": "185ae89bce054f7f8770bd987802018f31e47971dd2add4af6ba0cae44fd6118",
+      "bytes": 15608
+    },
+    {
+      "path": "paper_plots/Figure3_F.pdf",
+      "sha256": "46ec113149d58723405ddff683b3c3c824433b415503f25e58b6c6b57c2c628b",
+      "bytes": 15431
+    },
+    {
+      "path": "paper_plots/Figure3_F.png",
+      "sha256": "7a99697b8ececbefd3b5229ceede8fad356548a4512256d7b016cb947ee91a72",
+      "bytes": 58894
+    },
+    {
+      "path": "paper_plots/Figure3_F.svg",
+      "sha256": "2fbac55808ad556b1f26f207a6f5c20595d73d215698491f2c7f1d6ef938d545",
+      "bytes": 14498
+    },
+    {
+      "path": "paper_plots/README.md",
+      "sha256": "f23acc949499e1a104671231953cb39b773d1f58a441bddc45ecdebd395dbc8a",
+      "bytes": 7105
+    },
+    {
+      "path": "paper_plots/source_data/score_bins.csv",
+      "sha256": "15dcccde224cb19add74a9583ae2a2adc644c481768882fd137d3a9d7c48376d",
+      "bytes": 2294
+    },
+    {
+      "path": "paper_plots/tables/cac_auc.csv",
+      "sha256": "59110bf0122e93952cf99e76b63b19bace5ef8769de2035eb4f75b0ec2337951",
+      "bytes": 1233
+    },
+    {
+      "path": "paper_plots/tables/cac_fixed.csv",
+      "sha256": "d6896c094195821078d701cb00a6b1d6b09d43b2e99b66e961bd94592155b2fe",
+      "bytes": 20620
+    },
+    {
+      "path": "paper_plots/tables/cac_matched.csv",
+      "sha256": "c71c34dd16e9ecb98126be957e30f140d6bce9652c3c7331aabd9ba3135ba714",
+      "bytes": 8005
+    },
+    {
+      "path": "paper_plots/tables/cac_paired.csv",
+      "sha256": "974c6ab16eb047bc5bd6d7434af5795a47aa240d4ac6fa69c720480733b3529a",
+      "bytes": 9727
+    },
+    {
+      "path": "paper_plots/tables/counts.csv",
+      "sha256": "f1b2c80755ea17c668b6f0dcd8cebc9055ef375cd7eb795d2a4131518c2ea37a",
+      "bytes": 983
+    },
+    {
+      "path": "paper_plots/tables/primary.csv",
+      "sha256": "a1301259a03cbf6bb42a426c9d6c8b29e2a9cc0d6d733d7cbf76fde88559a3dc",
+      "bytes": 6233
+    },
+    {
+      "path": "paper_plots/tables/s1.csv",
+      "sha256": "fe34b55e784f36e30e72ebe089092bea58bb1efc01eded114330518f134ef00f",
+      "bytes": 488
+    },
+    {
+      "path": "paper_plots/tables/s1_paired_auc.csv",
+      "sha256": "470e9f002e882d6e4b6c3182c81d4b0566c84092d1847ca2aec29c7e26433562",
+      "bytes": 474
+    },
+    {
+      "path": "paper_plots/tables/s2.csv",
+      "sha256": "526a3339379db1f7a74ff2d2bcca18c70dcc5789f27f58243c222b9657de64fe",
+      "bytes": 361
+    },
+    {
+      "path": "paper_plots/tables/s3.csv",
+      "sha256": "dda495fb6aef37e640b9a1cf5c12ccfd14f18018fd6f1f27b3f420cd55f868f6",
+      "bytes": 787
+    },
+    {
+      "path": "paper_plots/tables/s4.csv",
+      "sha256": "68447104f83fe778bdf6aa8967779c25fa31b67bbf0fc75bca597c826f8c25e4",
+      "bytes": 943
+    },
+    {
+      "path": "paper_plots/tables/table3.csv",
+      "sha256": "dc966cd764ecfc8091f2da1cb5adbc31feaa603ee850c25633b51dc75f229836",
+      "bytes": 255
     }
-  ],
-  "figures": [
-    {
-      "panel": "Figure2_A",
-      "legacy_source_panel": "Fig2_A",
-      "png": {
-        "path": "paper_plots/Figure2_A.png",
-        "sha256": "e54792b56b472efae026a60a638436872db8a5bd9ba10f6eceff45b026687d6e",
-        "bytes": 155845
-      },
-      "pdf": {
-        "path": "paper_plots/Figure2_A.pdf",
-        "sha256": "e10c575b386427584ed67b920ee5c363ee824252fc57b882a447c503c7d0eeea",
-        "bytes": 17979
-      },
-      "svg": {
-        "path": "paper_plots/Figure2_A.svg",
-        "sha256": "ef896f791576f4902bb66875ff909b2cbd0b2f2171130160eda2dcfeaa2f7b7f",
-        "bytes": 34352
-      },
-      "width_mm": 88.0,
-      "height_mm": 82.0,
-      "dpi": 600,
-      "plot_type": "single-model ROC with original fill and inset",
-      "n": "513"
-    },
-    {
-      "panel": "Figure2_B",
-      "legacy_source_panel": "Fig3_A",
-      "png": {
-        "path": "paper_plots/Figure2_B.png",
-        "sha256": "e9971d5d4393609e05be27dd7146779c9ad809f7192efda5a6275526e209897d",
-        "bytes": 156015
-      },
-      "pdf": {
-        "path": "paper_plots/Figure2_B.pdf",
-        "sha256": "f26914b0fb22e3b5fdb21a86efeae48106fd0148154206971e35110c92e35312",
-        "bytes": 19764
-      },
-      "svg": {
-        "path": "paper_plots/Figure2_B.svg",
-        "sha256": "fa7a7467900bce5b6038ad2f6626dd14ae04a7d8e9f69813cdcf102dc8fb51d3",
-        "bytes": 42827
-      },
-      "width_mm": 88.0,
-      "height_mm": 82.0,
-      "dpi": 600,
-      "plot_type": "single-model ROC with original fill and inset",
-      "n": "747"
-    },
-    {
-      "panel": "Figure2_C",
-      "legacy_source_panel": "Fig3_D",
-      "png": {
-        "path": "paper_plots/Figure2_C.png",
-        "sha256": "d5ec8e7715256e7425bbe4898201750595ae9f66447bd6ca44bf326c889f019c",
-        "bytes": 80040
-      },
-      "pdf": {
-        "path": "paper_plots/Figure2_C.pdf",
-        "sha256": "83935f9507375ec592e7ee7c027e0bddaf70a0889089ae8def80b45267e39a0b",
-        "bytes": 20690
-      },
-      "svg": {
-        "path": "paper_plots/Figure2_C.svg",
-        "sha256": "6311211785b679ac41c7fc51904464557afd52af9c839a0c6fa918a109ec96ee",
-        "bytes": 16844
-      },
-      "width_mm": 88.0,
-      "height_mm": 71.97,
-      "dpi": 600,
-      "plot_type": "original grouped performance bars",
-      "n": "470; 277"
-    },
-    {
-      "panel": "Figure2_D",
-      "legacy_source_panel": "Fig4_A",
-      "png": {
-        "path": "paper_plots/Figure2_D.png",
-        "sha256": "6c898e9a6c1817914223c4143b469b0a166024a203746246961adc94473cbd79",
-        "bytes": 155348
-      },
-      "pdf": {
-        "path": "paper_plots/Figure2_D.pdf",
-        "sha256": "092f8138221de35b4ebfd5bde93587ec467e1c6a6c5bfed41f5f51eafced3ce0",
-        "bytes": 17420
-      },
-      "svg": {
-        "path": "paper_plots/Figure2_D.svg",
-        "sha256": "5493b76e7e56903c741a324968881d1c6849606fca58136bf7387796ce01967e",
-        "bytes": 30097
-      },
-      "width_mm": 88.0,
-      "height_mm": 82.0,
-      "dpi": 600,
-      "plot_type": "single-model ROC with original fill and inset",
-      "n": "410"
-    },
-    {
-      "panel": "Figure2_E",
-      "legacy_source_panel": "Fig5_E",
-      "png": {
-        "path": "paper_plots/Figure2_E.png",
-        "sha256": "cf3d793baf7cf61d9fd0d183fa2f393a53a64e0de49d5285b64e693bb0112d43",
-        "bytes": 164684
-      },
-      "pdf": {
-        "path": "paper_plots/Figure2_E.pdf",
-        "sha256": "27f02d1cd96d9b2d57fd5437110b4e016292cfb825396d1aab4ab394bc953801",
-        "bytes": 25226
-      },
-      "svg": {
-        "path": "paper_plots/Figure2_E.svg",
-        "sha256": "00ed553d828b8adaf9bd5a7990b815ea5afb8128c89fb2fb8b2571dce0d7f244",
-        "bytes": 74498
-      },
-      "width_mm": 88.0,
-      "height_mm": 82.0,
-      "dpi": 600,
-      "plot_type": "single-model ROC with original fill and inset",
-      "n": "2388"
-    },
-    {
-      "panel": "Figure2_F",
-      "legacy_source_panel": "Fig5_F",
-      "png": {
-        "path": "paper_plots/Figure2_F.png",
-        "sha256": "2b69192b78940766efb5e75f58fb998239eb4d2e8cbd3aab60947d54d68c1b7a",
-        "bytes": 110643
-      },
-      "pdf": {
-        "path": "paper_plots/Figure2_F.pdf",
-        "sha256": "d6c45b3efb06669b16b72733ad05a78446a5418e1abe2aba49d29a2777ddeffe",
-        "bytes": 24385
-      },
-      "svg": {
-        "path": "paper_plots/Figure2_F.svg",
-        "sha256": "658e6215ad0599958ceeca83122edc9bb77cbd030715292bbb25369c60fb6e66",
-        "bytes": 24226
-      },
-      "width_mm": 88.0,
-      "height_mm": 82.0,
-      "dpi": 600,
-      "plot_type": "original grouped performance bars",
-      "n": "513; 747; 410; 2,388"
-    },
-    {
-      "panel": "Figure3_A",
-      "legacy_source_panel": "Fig5_A",
-      "png": {
-        "path": "paper_plots/Figure3_A.png",
-        "sha256": "7b26f45655d19da2448a7459e7b23ed5ea13db865ea5ca816566e5a7673b117a",
-        "bytes": 155043
-      },
-      "pdf": {
-        "path": "paper_plots/Figure3_A.pdf",
-        "sha256": "b7d05d4dcf502efa678fc58fa9d927d2ced633b1c6f86c23a4b48207088a4b47",
-        "bytes": 18449
-      },
-      "svg": {
-        "path": "paper_plots/Figure3_A.svg",
-        "sha256": "971109754c7f3ca94d9edd79ed27cedbb228fce5b6028f2f2e6ce3eb01db0cc4",
-        "bytes": 23195
-      },
-      "width_mm": 88.0,
-      "height_mm": 82.0,
-      "dpi": 600,
-      "plot_type": "three-method paired ROC",
-      "n": "747"
-    },
-    {
-      "panel": "Figure3_B",
-      "legacy_source_panel": "Fig5_B",
-      "png": {
-        "path": "paper_plots/Figure3_B.png",
-        "sha256": "7393cf3fe1a8b46b206fa504ecd2aa19d374bb4b6e0380e16b45dedc57674630",
-        "bytes": 100408
-      },
-      "pdf": {
-        "path": "paper_plots/Figure3_B.pdf",
-        "sha256": "7cb3175fc0ffe7b85c2a3ff9d4fef6de8740e60bf99ec5c6c579255d4d7a6469",
-        "bytes": 21227
-      },
-      "svg": {
-        "path": "paper_plots/Figure3_B.svg",
-        "sha256": "98f2475ffd96c2d8bec77facfbf54c306cf92b86215197a0f42fc1b79df4aad0",
-        "bytes": 15688
-      },
-      "width_mm": 88.0,
-      "height_mm": 83.99,
-      "dpi": 600,
-      "plot_type": "original grouped method bars with significance brackets",
-      "n": "747"
-    },
-    {
-      "panel": "Figure3_C",
-      "legacy_source_panel": "Fig5_C",
-      "png": {
-        "path": "paper_plots/Figure3_C.png",
-        "sha256": "283af5eb567066aa051fad439f5d5af869ab2cdb0f592187fdb5fa87d7a8bd48",
-        "bytes": 138833
-      },
-      "pdf": {
-        "path": "paper_plots/Figure3_C.pdf",
-        "sha256": "6a7d2a0443d4156ddea29467f6716fce375999a15b0e39a8c782cabebed50701",
-        "bytes": 16804
-      },
-      "svg": {
-        "path": "paper_plots/Figure3_C.svg",
-        "sha256": "ee12d9116537fe87b65a618db391cb7e9f88419cc051524835cdfb7623792938",
-        "bytes": 15638
-      },
-      "width_mm": 88.0,
-      "height_mm": 82.0,
-      "dpi": 600,
-      "plot_type": "three-method paired ROC",
-      "n": "410"
-    },
-    {
-      "panel": "Figure3_D",
-      "legacy_source_panel": "Fig5_D",
-      "png": {
-        "path": "paper_plots/Figure3_D.png",
-        "sha256": "ff2873c22abc8a5e9fb51facc356b8982c503fa08a7083621adaaa175bedeaaa",
-        "bytes": 100184
-      },
-      "pdf": {
-        "path": "paper_plots/Figure3_D.pdf",
-        "sha256": "b3b2fb94098213b1c558fa34b3b79db45f91c9a0488aac54fe681cbf08c722b5",
-        "bytes": 21954
-      },
-      "svg": {
-        "path": "paper_plots/Figure3_D.svg",
-        "sha256": "adca2f5260e424e894d17019090696246c4e1cdecf97bdba34261f63bce1d785",
-        "bytes": 15660
-      },
-      "width_mm": 88.0,
-      "height_mm": 83.99,
-      "dpi": 600,
-      "plot_type": "original grouped method bars with significance brackets",
-      "n": "410"
-    },
-    {
-      "panel": "Figure3_E",
-      "legacy_source_panel": "Fig5_G",
-      "png": {
-        "path": "paper_plots/Figure3_E.png",
-        "sha256": "3f7ad4c0ce4251b46e707bb61acafbf70e68571329f8978498c67ce3637adf7f",
-        "bytes": 162533
-      },
-      "pdf": {
-        "path": "paper_plots/Figure3_E.pdf",
-        "sha256": "400b061431355d4793528578555068071c0cbbb9a79bc4c569272fab085f0e99",
-        "bytes": 21973
-      },
-      "svg": {
-        "path": "paper_plots/Figure3_E.svg",
-        "sha256": "9c5dc9ed655cac7b89e9384283a80f88c427f202527d46d47a77f3dc64746b0f",
-        "bytes": 34850
-      },
-      "width_mm": 88.0,
-      "height_mm": 82.0,
-      "dpi": 600,
-      "plot_type": "three-method paired ROC",
-      "n": "2388"
-    },
-    {
-      "panel": "Figure3_F",
-      "legacy_source_panel": "Fig5_H",
-      "png": {
-        "path": "paper_plots/Figure3_F.png",
-        "sha256": "d4080729f275cd30c170761df7ffa69fc09a2de8fd4c981d885c89559fb7bc4e",
-        "bytes": 97627
-      },
-      "pdf": {
-        "path": "paper_plots/Figure3_F.pdf",
-        "sha256": "e1e10df6e1ebdea493ae7850a2b8ac8cb12e777e7a084b2a5d0983049f0d43c5",
-        "bytes": 21342
-      },
-      "svg": {
-        "path": "paper_plots/Figure3_F.svg",
-        "sha256": "088151ee028ac5cf528c010049fa180cd392769a58d69f57773a92d669031113",
-        "bytes": 15689
-      },
-      "width_mm": 88.0,
-      "height_mm": 83.99,
-      "dpi": 600,
-      "plot_type": "original grouped method bars with significance brackets",
-      "n": "2388"
-    },
-    {
-      "panel": "ExtendedDataFigure2_A",
-      "legacy_source_panel": "Fig2_B",
-      "png": {
-        "path": "paper_plots/ExtendedDataFigure2_A.png",
-        "sha256": "da0f984b60c0a5d40fa8aa0d4c77af2cb8bab88d9c0bf68569d70fe4cd996f03",
-        "bytes": 245087
-      },
-      "pdf": {
-        "path": "paper_plots/ExtendedDataFigure2_A.pdf",
-        "sha256": "a26c4033f2b5d2b97d3e4617085aa6a9c6b162f9c74749a47bec20613591c2bf",
-        "bytes": 17585
-      },
-      "svg": {
-        "path": "paper_plots/ExtendedDataFigure2_A.svg",
-        "sha256": "cbaf6d7a9daddc961b4c1a0dbaf4803a2b94351df74f29b90d8d5b91c7fb5b06",
-        "bytes": 93115
-      },
-      "width_mm": 88.0,
-      "height_mm": 67.99,
-      "dpi": 600,
-      "plot_type": "original patient-order score scatter",
-      "n": "513"
-    },
-    {
-      "panel": "ExtendedDataFigure2_B",
-      "legacy_source_panel": "Fig3_B",
-      "png": {
-        "path": "paper_plots/ExtendedDataFigure2_B.png",
-        "sha256": "695eb2be2cc3d7963356085ef93c82f619719667cae456f1cefb975c68b1caa3",
-        "bytes": 326481
-      },
-      "pdf": {
-        "path": "paper_plots/ExtendedDataFigure2_B.pdf",
-        "sha256": "cff47b7d099212249dca306bed2f614e0c1b6ff43d009958f894b0040f5886f9",
-        "bytes": 20018
-      },
-      "svg": {
-        "path": "paper_plots/ExtendedDataFigure2_B.svg",
-        "sha256": "5bf4d8cbbaeb9edbaafeaa5d783639f53e0fd568bd12babaf8ec42dbebc60bdb",
-        "bytes": 131388
-      },
-      "width_mm": 88.0,
-      "height_mm": 67.99,
-      "dpi": 600,
-      "plot_type": "original patient-order score scatter",
-      "n": "747"
-    },
-    {
-      "panel": "ExtendedDataFigure2_C",
-      "legacy_source_panel": "Fig4_C",
-      "png": {
-        "path": "paper_plots/ExtendedDataFigure2_C.png",
-        "sha256": "43ae803b29cb0bbce39793ce9069f6e21e6a9231ccb29cb18e28984995737fbc",
-        "bytes": 217932
-      },
-      "pdf": {
-        "path": "paper_plots/ExtendedDataFigure2_C.pdf",
-        "sha256": "7410d1418c6dcd56e38e8df66597ee5cd21f869a4fe5d42c024b6d37e5851f36",
-        "bytes": 16674
-      },
-      "svg": {
-        "path": "paper_plots/ExtendedDataFigure2_C.svg",
-        "sha256": "fd1e36c6840d225b10a1114f4776533897ea2e976e63aaed4928771f3a2fa0d4",
-        "bytes": 77938
-      },
-      "width_mm": 88.0,
-      "height_mm": 67.99,
-      "dpi": 600,
-      "plot_type": "original patient-order score scatter",
-      "n": "410"
-    },
-    {
-      "panel": "ExtendedDataFigure2_D",
-      "legacy_source_panel": "Fig5_I",
-      "png": {
-        "path": "paper_plots/ExtendedDataFigure2_D.png",
-        "sha256": "a70c63979a3c6e6fa5660c1609254f773d3cb3ee4d00e5d4e1c9deaead1b6874",
-        "bytes": 601248
-      },
-      "pdf": {
-        "path": "paper_plots/ExtendedDataFigure2_D.pdf",
-        "sha256": "3a22dfe1e3d8753e86207fd30392015ede2e359b26e45af38e926b4da882dbec",
-        "bytes": 297959
-      },
-      "svg": {
-        "path": "paper_plots/ExtendedDataFigure2_D.svg",
-        "sha256": "deaf9f7417e049ca0de99dfe7e33d288184fffe8b191fa1347608031d3c37299",
-        "bytes": 393345
-      },
-      "width_mm": 88.0,
-      "height_mm": 72.0,
-      "dpi": 600,
-      "plot_type": "original patient-order score scatter",
-      "n": "2388"
-    }
-  ],
-  "aggregate_statistics": [
-    {
-      "path": "paper_plots/submission_sources/Table3_exact_statistics.csv",
-      "sha256": "d1e8672b0928115108911b5a63f4c06d68e472d860abc4d8c5c1fc81fd4b8b37",
-      "bytes": 4892,
-      "derivation": "derived_aggregate_subset",
-      "source_row_count": 33,
-      "published_row_count": 25,
-      "filter_rule": "Metric in {AUC, Sensitivity, Specificity, NPV}; retain every cohort, comparison and P value in these reported metric families",
-      "excluded_scope": "Accuracy and PPV comparisons are outside the current manuscript comparison table; no patient-level records or tests are selected by effect size or significance"
-    },
-    {
-      "path": "paper_plots/submission_sources/panel_statistics.csv",
-      "sha256": "e9a2cdf4d548d14fcdea7c18de9edafc7a1a08a938a1e7c5c5509cca0fbdae3a",
-      "bytes": 5540
-    },
-    {
-      "path": "paper_plots/submission_sources/all_cohort_auc_delong.csv",
-      "sha256": "a4d00b8839c2d1db7b42cc39ccbb9f2a889f4e6bd283b5b98f695559d47131f8",
-      "bytes": 1405
-    },
-    {
-      "path": "paper_plots/submission_sources/all_cohort_auc_comparisons_delong.csv",
-      "sha256": "9d492712705e5f0e00d852bc0393d9eab64b7dbca924b11c6f8483d8f354e8d7",
-      "bytes": 1559
-    },
-    {
-      "path": "paper_plots/submission_sources/ai_figure_metrics.csv",
-      "sha256": "134bdfd957dec586bc90bd4a4c0e6f513e76d2d96067a4c46226d26ade335d27",
-      "bytes": 1818
-    },
-    {
-      "path": "paper_plots/submission_sources/calcium_figure_metrics.csv",
-      "sha256": "d5cbe4ad56835c4bfea074f2077edbc44c2127c7f67726f2a7e05b1cd664e921",
-      "bytes": 2267
-    },
-    {
-      "path": "paper_plots/submission_sources/real_world_three_method_metrics.csv",
-      "sha256": "2aac5c5a55c83b6337f516a1e4af50030abff9941fae6fa691ae645fd11341e9",
-      "bytes": 3162
-    },
-    {
-      "path": "paper_plots/submission_sources/real_world_binary_comparisons.csv",
-      "sha256": "4545a77a2e37d6ce96123a0c4955402b6d200e4d68f635fd93fb4c17de74de30",
-      "bytes": 1137
-    }
-  ],
-  "statistical_contract": {
-    "auc_ci": "DeLong",
-    "auc_comparison": "two-sided paired DeLong",
-    "single_model_binary_ci": "percentile bootstrap; 1000 replications",
-    "sensitivity_specificity_accuracy_comparison": "two-sided exact McNemar",
-    "npv_comparison": "two-sided paired bootstrap; 10000 replications",
-    "p_display": "P >= 0.001 to three decimals; P < 0.001 with a three-significant-digit scientific value in manuscript text/tables; compact labels in figures",
-    "primary_comparison_p": "unadjusted two-sided P; Holm fields are supplementary sensitivity analyses only"
-  },
-  "notes": [
-    "The 16 current standalone panels use filenames that match the manuscript assembly. Legacy working identifiers are recorded per panel for audit only.",
-    "Standalone panel text was synchronized to the accepted composite layouts; ExtendedDataFigure2_D retains its requested cohort title.",
-    "No model inference or statistical analysis was rerun; only approved display labels, documentation and frozen assets were synchronized.",
-    "The public table filenames are retained for backward compatibility; manuscript table numbers are stated separately.",
-    "Earlier non-AUC intervals retain the approved frozen bootstrap estimates; no historical bootstrap AUC summary tables are included.",
-    "Unrounded P values are retained in the aggregate sources; manuscript display values follow the approved three-decimal/scientific-notation convention.",
-    "ExtendedDataFigure2_D retains the Real world (n=2388) title and Positive/Negative legend, with Participants and Predicted probability axis labels.",
-    "No participant-level tabular data, source predictions, clinical identifiers, or workbooks are included.",
-    "This manifest establishes asset identity and table/source consistency, not end-to-end checkpoint reproducibility."
   ]
 }

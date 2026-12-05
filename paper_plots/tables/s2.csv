@@ -1,0 +1,7 @@
+model,external1_auc_pct,external2_auc_pct,external_combined_auc_pct,prospective_auc_pct,real_world_auc_pct
+Proposed method,70.9,70.9,69.9,82.9,79.6
+ImageNet ViT-B/16,70.3,67.4,67.7,80.7,74.9
+DINOv3 ViT-B/16,66.8,70.5,67.6,82.4,74.7
+"Random, seed 17",56.5,57.3,56.8,64.6,61.8
+"Random, seed 43",57.2,55.5,56.5,63.3,62.6
+"Random, seed 91",57.6,55.8,56.5,61.6,61.6

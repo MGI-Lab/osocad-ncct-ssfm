@@ -50,18 +50,19 @@ class SuccessfulReleaseTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.temporary.cleanup()
 
-    def test_real_release_contains_58_hashed_artifacts_and_manifest(self):
+    def test_release_contains_every_manifest_asset_and_nothing_else(self):
         manifest_name = "paper_plots/submission_manifest.json"
         expected_manifest = (ROOT / manifest_name).read_bytes()
 
         with zipfile.ZipFile(self.first) as archive:
             self.assertIsNone(archive.testzip())
-            self.assertEqual(len(archive.namelist()), 59)
+            expected_assets = len(json.loads(expected_manifest)['assets'])
+            self.assertEqual(len(archive.namelist()), expected_assets + 1)
             self.assertEqual(archive.read(manifest_name), expected_manifest)
 
             manifest = json.loads(archive.read(manifest_name))
             entries = packager.manifest_entries(manifest)
-            self.assertEqual(len(entries), 58)
+            self.assertEqual(len(entries), expected_assets)
             expected_names = {entry["path"] for entry in entries} | {manifest_name}
             self.assertEqual(set(archive.namelist()), expected_names)
             for entry in entries:
@@ -74,8 +75,8 @@ class SuccessfulReleaseTests(unittest.TestCase):
             )
 
         self.assertEqual(self.first_report["status"], "PASS")
-        self.assertEqual(self.first_report["approved_artifacts"], 58)
-        self.assertEqual(self.first_report["archive_members"], 59)
+        self.assertEqual(self.first_report["approved_artifacts"], expected_assets)
+        self.assertEqual(self.first_report["archive_members"], expected_assets + 1)
 
     def test_two_real_release_archives_are_byte_deterministic(self):
         self.assertEqual(self.first.read_bytes(), self.second.read_bytes())

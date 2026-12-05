@@ -1,3 +1,6 @@
 # Preserve approved Matplotlib SVG/PDF bytes, including generated path whitespace.
 paper_plots/*.svg -whitespace
 paper_plots/*.pdf -whitespace
+
+# V2 tensor archives are distributed through Git LFS and the versioned Release.
+models/*.safetensors filter=lfs diff=lfs merge=lfs -text

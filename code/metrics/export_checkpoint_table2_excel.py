@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+"""Legacy v1 analysis exporter for the original model and workbook layout."""
 
 from __future__ import annotations
 

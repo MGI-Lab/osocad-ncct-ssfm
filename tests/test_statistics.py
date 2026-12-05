@@ -230,9 +230,12 @@ class DiagnosticStatisticsTests(unittest.TestCase):
             output = Path(tmp) / "frozen.xlsx"
             with patch.object(sys, "argv", [str(path), "--output-xlsx", str(output)]), patch.object(module, "bootstrap_metric_diff_ci_p", side_effect=AssertionError("reanalysis not allowed")):
                 module.main()
-            for filename, sheet in [("table1_ai_performance.csv", "Table 1 AI performance"), ("table2_calcium_comparison.csv", "Table 2 Calcium comparison")]:
-                expected = pd.read_csv(ROOT / "paper_plots" / filename, dtype=str, keep_default_na=False)
-                actual = pd.read_excel(output, sheet_name=sheet, dtype=str, keep_default_na=False)
+            sources = sorted((ROOT / "paper_plots" / "tables").glob("*.csv"))
+            with pd.ExcelFile(output) as workbook:
+                self.assertEqual(set(workbook.sheet_names), {p.stem for p in sources} | {"Analysis methods"})
+            for source in sources:
+                expected = pd.read_csv(source, dtype=str, keep_default_na=False)
+                actual = pd.read_excel(output, sheet_name=source.stem, dtype=str, keep_default_na=False)
                 pd.testing.assert_frame_equal(expected, actual)
 
 

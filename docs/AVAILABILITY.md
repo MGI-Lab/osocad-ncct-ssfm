@@ -1,42 +1,7 @@
-# Code and data availability
+# Model, software and study data
 
-## Code
+The [v2.0.0 release](https://github.com/MGI-Lab/osocad-ncct-ssfm/releases/tag/v2.0.0) accompanies the revised manuscript. It includes the final classifier for inference and the medical slice encoder used to initialize training. The files are also tracked by Git LFS in `models/`. Their roles and checksums are recorded in the [model index](../models/MODEL_INDEX.tsv). See the [model guide](VIT_BASE.md) for preparing inputs and running the supplied code.
 
-The repository URL is <https://github.com/MGI-Lab/osocad-ncct-ssfm>.
-The code, packaged classifier checkpoint, approved aggregate statistics, and
-publication figures are available in this repository.
-Code Ocean is not used.
+[Aggregate cohort statistics](../paper_plots/tables) and [standalone statistical figures](../paper_plots) are included in the repository. Patient-level CT images, reference diagnoses, predictions and training soft targets remain in institutional storage. Access to those materials is subject to the participating institutions' approval and data-use conditions. Follow the [privacy and data-handling guidance](../PRIVACY.md) for local analyses.
 
-A submission statement should identify the released version or commit as well
-as the repository. Add a version DOI only after the corresponding archive exists.
-Do not describe the whole clinical pipeline as reproduced merely because the
-code and final figures are accessible; see [Reproducibility](REPRODUCIBILITY.md).
-
-## Study data
-
-The public package contains aggregate results and approved figures. It does not
-provide patient-level images, clinical records, labels, prediction workbooks,
-or identifiers. Technical access to a local file is not permission to publish it.
-
-Before submitting a final Data Availability statement, the authors and the
-responsible institutions need to confirm:
-
-- which study data can be shared and with whom;
-- the reason for any restriction and the approval process;
-- the named contact and a realistic response timeframe;
-- any data-use agreement, secure transfer requirement, or reuse restriction.
-
-Those institutional terms are not established by this code update. This document
-does not promise unrestricted access, automatic approval, or access "on reasonable
-request" without a working process behind that phrase. Editors should be told
-about restrictions when the manuscript is submitted.
-
-## Licenses and third-party assets
-
-The maintainers must confirm licensing for the project code, model weights, and
-any third-party pretrained backbone separately. No MIT, Apache, or other license
-has been assigned by this synchronization. Public visibility is not a substitute
-for permission to redistribute third-party assets.
-
-See the [Nature Medicine reporting and availability policy](https://www.nature.com/nm/editorial-policies/reporting-standards)
-for code review, controlled-data access, and version-archive expectations.
+Cite the version used for the analysis. The [v1.0.1 release](https://github.com/MGI-Lab/osocad-ncct-ssfm/releases/tag/v1.0.1) corresponds to the earlier manuscript. For reuse terms, distinguish the authors' code and weights from third-party components and consult the applicable notices.

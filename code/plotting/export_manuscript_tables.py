@@ -1,3 +1,4 @@
+"""Export the frozen v2 aggregate tables. Legacy workbook calculation helpers remain available."""
 import argparse
 import sys
 from pathlib import Path
@@ -441,15 +442,17 @@ def main():
     parser.add_argument("--output-xlsx", type=Path, default=PACKAGE_ROOT / "outputs" / "frozen_tables" / "manuscript_tables_ai_calcium.xlsx")
     args = parser.parse_args()
     output = require_analysis_output(args.output_xlsx, PACKAGE_ROOT)
-    # Publication export is deliberately independent of private case workbooks.
-    table1 = pd.read_csv(PACKAGE_ROOT / "paper_plots" / "table1_ai_performance.csv", dtype=str, keep_default_na=False)
-    table2 = pd.read_csv(PACKAGE_ROOT / "paper_plots" / "table2_calcium_comparison.csv", dtype=str, keep_default_na=False)
+    filenames = ("primary", "counts", "cac_auc", "cac_fixed", "cac_paired", "cac_matched",
+                 "table3", "s1", "s1_paired_auc", "s2", "s3", "s4")
     output.parent.mkdir(parents=True, exist_ok=True)
     with pd.ExcelWriter(output, engine="openpyxl") as writer:
-        table1.to_excel(writer, sheet_name="Table 1 AI performance", index=False)
-        table2.to_excel(writer, sheet_name="Table 2 Calcium comparison", index=False)
+        for name in filenames:
+            source = PACKAGE_ROOT / "paper_plots" / "tables" / f"{name}.csv"
+            table = pd.read_csv(source, dtype=str, keep_default_na=False)
+            table.to_excel(writer, sheet_name=name, index=False)
         pd.DataFrame([
-            {"Item": "Source", "Value": "Frozen paper_plots/table1_ai_performance.csv and table2_calcium_comparison.csv"},
+            {"Item": "Source", "Value": "Frozen clinical and comparison tables in paper_plots/tables/; sheet names match CSV stems"},
+            {"Item": "Units", "Value": "Clinical rates and S1 paired AUC differences use fractions; benchmark columns ending in _pct use percentages; false positives per 1,000 are labeled."},
             {"Item": "AUC CI/comparison", "Value": "DeLong / paired DeLong"},
             {"Item": "Binary CI", "Value": "Percentile bootstrap, 1000 resamples"},
             {"Item": "NPV comparison", "Value": "Paired bootstrap, 10000 resamples; external cohorts institution-stratified"},
