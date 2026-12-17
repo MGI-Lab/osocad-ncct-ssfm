@@ -45,6 +45,7 @@ class DisplayTests(unittest.TestCase):
         self.assertEqual(first, builder.render_index(tables))
         self.assertEqual(first.count('<img '), 16)
         self.assertIn('ExtendedDataFigure2_D.png', first)
+        self.assertNotRegex(first, r'ExtendedDataFigure2_[A-D]\.(pdf|svg)')
 
     def test_readme_panels_follow_current_manuscript_assembly(self):
         section = builder.generated_section(builder.read_tables(ROOT))
@@ -60,6 +61,9 @@ class DisplayTests(unittest.TestCase):
         )
         self.assertEqual(builder.MANUSCRIPT_PANEL_GROUPS, expected)
         self.assertEqual(section.count('[PNG]('), 16)
+        self.assertEqual(section.count('[PDF]('), 12)
+        self.assertEqual(section.count('[SVG]('), 12)
+        self.assertNotRegex(section, r'ExtendedDataFigure2_[A-D]\.(pdf|svg)')
         self.assertEqual(len({source for _, rows in expected for _, source in rows}), 16)
         for title, rows in expected:
             self.assertIn(f'#### {title}', section)

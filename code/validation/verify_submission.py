@@ -10,9 +10,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-PANEL_NAMES = [f'{figure}_{letter}' for figure, letters in (
-    ('Figure2', 'ABCDEF'), ('Figure3', 'ABCDEF'), ('ExtendedDataFigure2', 'ABCD')
-) for letter in letters]
+MAIN_PANELS = [f'Figure{number}_{letter}' for number in (2, 3) for letter in 'ABCDEF']
+STATIC_PANELS = [f'ExtendedDataFigure2_{letter}' for letter in 'ABCD']
 REQUIRED_TABLES = ('primary', 'cac_auc', 'cac_fixed', 'cac_paired', 'cac_matched',
                    'table3', 's1', 's2', 's3', 's4')
 
@@ -43,7 +42,10 @@ def manifest_entries(manifest):
         if not re.fullmatch(r'[a-f0-9]{64}', item['sha256']) or not isinstance(item['bytes'], int) or item['bytes'] <= 0:
             raise ValueError(f'Invalid digest or size: {name}')
         names.add(name)
-    required = {f'paper_plots/{p}.{ext}' for p in PANEL_NAMES for ext in ('png', 'pdf', 'svg')}
+    required = {f'paper_plots/{p}.{ext}' for p in MAIN_PANELS for ext in ('png', 'pdf', 'svg')}
+    required.update(f'paper_plots/{p}.png' for p in STATIC_PANELS)
+    if any(name.startswith('paper_plots/ExtendedDataFigure2_') and name not in required for name in names):
+        raise ValueError('Extended Data Figure 2 permits only the four manuscript PNGs')
     required.update(f'paper_plots/tables/{t}.csv' for t in REQUIRED_TABLES)
     if not required <= names:
         raise ValueError('Missing required v2 figure panels or tables')

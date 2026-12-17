@@ -1,4 +1,4 @@
-"""Integrity and publication-boundary checks on the public, aggregate-only v2 assets."""
+"""Integrity and publication-boundary checks on the public v2 assets."""
 import csv
 import importlib.util
 from pathlib import Path
@@ -15,7 +15,7 @@ SPEC.loader.exec_module(aggregates)
 
 class PublicAggregatesTests(unittest.TestCase):
     def test_complete_release(self):
-        self.assertEqual(aggregates.verify(PLOTS), 62)
+        self.assertEqual(aggregates.verify(PLOTS), 54)
 
     def test_changed_counts_are_detected(self):
         with tempfile.TemporaryDirectory() as temp:

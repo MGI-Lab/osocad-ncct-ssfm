@@ -31,9 +31,9 @@ NOTES = {
     "table3.csv": "AUCs are percentages. The proposed method is the reported single checkpoint. Each comparator is the mean of three training seeds. The external cohort informed earlier model development and selection of the reported model, so external comparisons are exploratory.",
 }
 FIGURE_NOTE = (
-    "Figures 2 and 3 use the manuscript panels. The ROC curves, AUCs and 95% confidence "
-    "intervals use the full scores. Extended Data Figure 2 shows grouped distributions "
-    "to protect individual examination results."
+    "All 16 PNGs are the original manuscript panels. Figures 2 and 3 use full scores "
+    "for the ROC curves, AUCs and 95% confidence intervals. Extended Data Figure 2 "
+    "shows predicted probabilities by patient index, colored by CCTA status."
 )
 PANEL_TITLES = {
     "Figure2": (
@@ -53,10 +53,10 @@ PANEL_TITLES = {
         "Real-world sensitivity and NPV",
     ),
     "ExtendedDataFigure2": (
-        "Internal score distributions",
-        "Pooled external score distributions",
-        "Prospective score distributions",
-        "Real-world score distributions",
+        "Internal validation probabilities by patient index",
+        "Pooled external probabilities by patient index",
+        "Prospective probabilities by patient index",
+        "Real-world probabilities by patient index",
     ),
 }
 PANEL_NAMES = {
@@ -175,17 +175,12 @@ def generated_section(tables: dict[str, list[list[str]]]) -> str:
     ]
     for group, panels in MANUSCRIPT_PANEL_GROUPS:
         content.append(f"#### {group}")
-        rows = [["Panel", "Preview", "PDF", "SVG"]]
+        formats = ["PNG"] if group == PANEL_NAMES["ExtendedDataFigure2"] else ["PNG", "PDF", "SVG"]
+        rows = [["Panel", *formats]]
         for letter, source in panels:
             stem = f"paper_plots/{source}"
-            rows.append(
-                [
-                    letter,
-                    f"[PNG]({stem}.png)",
-                    f"[PDF]({stem}.pdf)",
-                    f"[SVG]({stem}.svg)",
-                ]
-            )
+            links = [f"[{fmt}]({stem}.{fmt.lower()})" for fmt in formats]
+            rows.append([letter, *links])
         content.append(markdown_table(rows))
     return "\n\n".join([*content, END])
 
@@ -232,9 +227,12 @@ def render_index(tables: dict[str, list[list[str]]]) -> str:
         for letter, title in zip("ABCDEF", titles):
             name = f"{PANEL_NAMES[key]}{letter.lower()}. {title}"
             stem = f"paper_plots/{key}_{letter}"
+            links = f'<a href="{stem}.png">PNG</a>'
+            if key != "ExtendedDataFigure2":
+                links += f' · <a href="{stem}.pdf">PDF</a> · <a href="{stem}.svg">SVG</a>'
             items.append(
                 f'<figure><a href="{stem}.png"><img loading="lazy" src="{stem}.png" alt="{html.escape(name)}"></a>'
-                f'<figcaption><strong>{html.escape(name)}</strong> <a href="{stem}.pdf">PDF</a> · <a href="{stem}.svg">SVG</a></figcaption></figure>'
+                f'<figcaption><strong>{html.escape(name)}</strong> {links}</figcaption></figure>'
             )
         gallery.append(
             f'<section><h2>{PANEL_NAMES[key]}</h2><div class="gallery">'

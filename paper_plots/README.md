@@ -31,15 +31,15 @@ Parameter counts include the encoder and classifier in millions. Hours measure l
 
 ## Public statistical panels
 
-| Panels (PDF previews) | Data represented |
+| Manuscript panels | Data represented |
 | --- | --- |
 | Figure 2 [a](Figure2_A.pdf), [b](Figure2_B.pdf), [c](Figure2_C.pdf), [d](Figure2_D.pdf), [e](Figure2_E.pdf), [f](Figure2_F.pdf) | Full ROC curves with insets and orange markers at the prespecified 0.5 threshold, and sensitivity, specificity and AUC with intervals by cohort. |
 | Figure 3 [a](Figure3_A.pdf), [b](Figure3_B.pdf), [c](Figure3_C.pdf), [d](Figure3_D.pdf), [e](Figure3_E.pdf), [f](Figure3_F.pdf) | Paired comparisons of AI against continuous gated/non-gated CAC, and sensitivity and NPV at CAC ≥100. |
-| Extended Data Figure 2 [a](ExtendedDataFigure2_A.pdf), [b](ExtendedDataFigure2_B.pdf), [c](ExtendedDataFigure2_C.pdf), [d](ExtendedDataFigure2_D.pdf) | Predicted-probability intervals by reference outcome. Heights are percentages within each outcome group. |
+| Extended Data Figure 2 [a](ExtendedDataFigure2_A.png), [b](ExtendedDataFigure2_B.png), [c](ExtendedDataFigure2_C.png), [d](ExtendedDataFigure2_D.png) | Predicted probabilities by patient index in the internal, pooled external, prospective and real-world cohorts. Orange and teal indicate positive and negative CCTA findings. The dashed line marks the 0.5 threshold. |
 
-The PNGs for Figures 2 and 3 are the panels embedded in the manuscript. The PDF and SVG files export the same statistical plots as vectors. The ROC curves, AUCs and confidence intervals use the full continuous scores. The plots contain no patient identifiers or individual score labels.
+All 16 PNGs come directly from the manuscript. Figures 2 and 3 are also available as PDF and SVG. The ROC curves, AUCs and confidence intervals use the full continuous scores.
 
-Extended Data Figure 2 shows grouped distributions in place of the manuscript's individual examination marks. Each [score interval](source_data/score_bins.csv) contains at least five examinations from each reference-outcome group. Bins include their lower bound and exclude the upper bound, except the final AI bin includes 1.0.
+Extended Data Figure 2 is available as static PNGs only. Each point represents one examination. The underlying prediction files and the mapping between plot indices and study records remain with the participating institutions.
 
 The confusion counts suffice to check the reported thresholded point estimates. Recomputing full ROC curves, resampling intervals and paired p-values from the original examinations requires restricted inputs.
 
@@ -50,6 +50,8 @@ python code/validation/verify_v2_aggregates.py
 ```
 
 ## Plots from grouped counts
+
+Each [score interval](source_data/score_bins.csv) contains at least five examinations from each reference-outcome group. Bins include their lower bound and exclude the upper bound, except the final AI bin includes 1.0.
 
 The following command generates a separate set of 16 plots from the public CSVs using Matplotlib and NumPy. Its ROC lines connect the available bin boundaries. Their areas can differ from the full-score AUCs in the legends. Use the files linked above for the manuscript figures.
 

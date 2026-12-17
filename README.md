@@ -80,11 +80,11 @@ Supplementary comparisons cover [matched medical and random initialization](pape
 
 ### Figures
 
-Figures 2 and 3 use the manuscript panels. The ROC curves, AUCs and 95% confidence intervals use the full scores. Extended Data Figure 2 shows grouped distributions to protect individual examination results. [Grouped score counts](paper_plots/source_data/score_bins.csv)
+All 16 PNGs are the original manuscript panels. Figures 2 and 3 use full scores for the ROC curves, AUCs and 95% confidence intervals. Extended Data Figure 2 shows predicted probabilities by patient index, colored by CCTA status. [Grouped score counts](paper_plots/source_data/score_bins.csv)
 
 #### Figure 2
 
-| Panel | Preview | PDF | SVG |
+| Panel | PNG | PDF | SVG |
 | --- | --- | --- | --- |
 | a | [PNG](paper_plots/Figure2_A.png) | [PDF](paper_plots/Figure2_A.pdf) | [SVG](paper_plots/Figure2_A.svg) |
 | b | [PNG](paper_plots/Figure2_B.png) | [PDF](paper_plots/Figure2_B.pdf) | [SVG](paper_plots/Figure2_B.svg) |
@@ -95,7 +95,7 @@ Figures 2 and 3 use the manuscript panels. The ROC curves, AUCs and 95% confiden
 
 #### Figure 3
 
-| Panel | Preview | PDF | SVG |
+| Panel | PNG | PDF | SVG |
 | --- | --- | --- | --- |
 | a | [PNG](paper_plots/Figure3_A.png) | [PDF](paper_plots/Figure3_A.pdf) | [SVG](paper_plots/Figure3_A.svg) |
 | b | [PNG](paper_plots/Figure3_B.png) | [PDF](paper_plots/Figure3_B.pdf) | [SVG](paper_plots/Figure3_B.svg) |
@@ -106,12 +106,12 @@ Figures 2 and 3 use the manuscript panels. The ROC curves, AUCs and 95% confiden
 
 #### Extended Data Figure 2
 
-| Panel | Preview | PDF | SVG |
-| --- | --- | --- | --- |
-| a | [PNG](paper_plots/ExtendedDataFigure2_A.png) | [PDF](paper_plots/ExtendedDataFigure2_A.pdf) | [SVG](paper_plots/ExtendedDataFigure2_A.svg) |
-| b | [PNG](paper_plots/ExtendedDataFigure2_B.png) | [PDF](paper_plots/ExtendedDataFigure2_B.pdf) | [SVG](paper_plots/ExtendedDataFigure2_B.svg) |
-| c | [PNG](paper_plots/ExtendedDataFigure2_C.png) | [PDF](paper_plots/ExtendedDataFigure2_C.pdf) | [SVG](paper_plots/ExtendedDataFigure2_C.svg) |
-| d | [PNG](paper_plots/ExtendedDataFigure2_D.png) | [PDF](paper_plots/ExtendedDataFigure2_D.pdf) | [SVG](paper_plots/ExtendedDataFigure2_D.svg) |
+| Panel | PNG |
+| --- | --- |
+| a | [PNG](paper_plots/ExtendedDataFigure2_A.png) |
+| b | [PNG](paper_plots/ExtendedDataFigure2_B.png) |
+| c | [PNG](paper_plots/ExtendedDataFigure2_C.png) |
+| d | [PNG](paper_plots/ExtendedDataFigure2_D.png) |
 
 <!-- END APPROVED RESULTS -->
 
@@ -122,6 +122,6 @@ python code/validation/verify_submission.py
 python code/plotting/build_github_english_release.py --check
 ```
 
-The published result files contain cohort-level statistics, plots and summary distributions. Study images, clinical records and individual predictions remain with the participating institutions. See [reproducibility](docs/REPRODUCIBILITY.md), [validation](docs/VALIDATION.md), and [privacy](PRIVACY.md).
+The published result files contain cohort-level statistics and manuscript figures. Study images, clinical records and individual prediction files remain with the participating institutions. See [reproducibility](docs/REPRODUCIBILITY.md), [validation](docs/VALIDATION.md), and [privacy](PRIVACY.md).
 
 The [v1.0.1 archive](https://github.com/MGI-Lab/osocad-ncct-ssfm/releases/tag/v1.0.1) preserves the earlier manuscript package.

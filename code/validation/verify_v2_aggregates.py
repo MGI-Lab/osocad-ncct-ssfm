@@ -16,12 +16,13 @@ FIXED = ("sensitivity", "specificity", "accuracy", "balanced_accuracy", "ppv", "
          "positive_fraction", "fp_per_1000_evaluated", "fp_per_1000_disease_free")
 CAC_COHORTS = {"external1", "external2", "external_combined", "prospective", "real_world"}
 THRESHOLDS = ("non_gated_100", "non_gated_300", "gated_100", "gated_300")
-PANELS = [f"{group}_{letter}" for group, letters in (
-    ("Figure2", "ABCDEF"), ("Figure3", "ABCDEF"), ("ExtendedDataFigure2", "ABCD")) for letter in letters]
+MAIN_PANELS = [f"Figure{number}_{letter}" for number in (2, 3) for letter in "ABCDEF"]
+STATIC_PANELS = [f"ExtendedDataFigure2_{letter}" for letter in "ABCD"]
 TABLES = ["primary", "counts", "cac_auc", "cac_fixed", "cac_paired", "cac_matched", "table3",
           "s1", "s1_paired_auc", "s2", "s3", "s4"]
 EXPECTED = {"README.md", "source_data/score_bins.csv"} | {f"tables/{name}.csv" for name in TABLES} | {
-    f"{panel}.{ext}" for panel in PANELS for ext in ["png", "svg", "pdf"]}
+    f"{panel}.{ext}" for panel in MAIN_PANELS for ext in ["png", "svg", "pdf"]}
+EXPECTED.update(f"{panel}.png" for panel in STATIC_PANELS)
 MANIFEST = "submission_manifest.json"
 
 
@@ -205,8 +206,9 @@ def check_files(root):
     paths = sorted(p for p in root.rglob("*") if p.is_file() and p != root / MANIFEST)
     require(not any(p.is_symlink() for p in root.rglob("*")), "Aggregate package contains symlink")
     require({p.relative_to(root).as_posix() for p in paths} == EXPECTED, "Aggregate file inventory differs from allowlist")
-    for panel in PANELS:
+    for panel in MAIN_PANELS + STATIC_PANELS:
         require((root / (panel + ".png")).read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), "Invalid PNG")
+    for panel in MAIN_PANELS:
         pdf = (root / (panel + ".pdf")).read_bytes()
         require(pdf.startswith(b"%PDF-") and b"/EmbeddedFile" not in pdf and b"/Subtype /Image" not in pdf, "Unexpected PDF image or attachment")
         svg = ElementTree.parse(root / (panel + ".svg")).getroot()
