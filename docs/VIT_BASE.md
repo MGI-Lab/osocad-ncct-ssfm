@@ -49,4 +49,4 @@ The regression test can exercise the released weights on a fixed four-case synth
 OSOCAD_CLASSIFIER=models/osocad_vitbase_classifier.safetensors python -m unittest discover -s tests -p 'test_vitbase.py' -v
 ```
 
-Reproducing the training run requires the original partitions, cardiac ROIs and archived training targets. See [data availability](AVAILABILITY.md) for access conditions.
+Full study retraining requires the institution's original partitions, input ROIs and archived training targets. The public inference path uses only the downstream checkpoint and the input ROIs. Institutional case data and per-case probabilities are kept outside the release.

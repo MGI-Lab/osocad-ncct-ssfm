@@ -1,6 +1,6 @@
 # Clinical results and published comparisons
 
-The study allocated 2,056 examinations to training and 513 to internal validation. See the [reported classifier](../docs/REPRODUCIBILITY.md#reported-classifier) and [cohort results](../README.md#diagnostic-performance).
+The training cohort comprised 2,056 examinations and the internal validation cohort comprised 513. The [reported ViT-Base/16 classifier](../docs/REPRODUCIBILITY.md#reported-classifier) achieved an AUC of 0.8372 in pooled external validation (747 examinations), 0.8911 in prospective validation (410) and 0.8569 in real-world validation (2,388).
 
 ## Clinical tables
 
@@ -13,9 +13,7 @@ The study allocated 2,056 examinations to training and 513 to internal validatio
 | [Paired CAC comparisons](tables/cac_paired.csv) | Two-sided p-values for AUC, sensitivity, specificity, accuracy and NPV. The NPV difference and excess false positives per 1,000 examinations use AI minus CAC. |
 | [Sensitivity at matched specificity](tables/cac_matched.csv) | Observed CAC specificity, sensitivity of each method, and AI minus CAC sensitivity. AI sensitivity is interpolated on the cohort ROC at the comparator specificity. |
 
-Clinical proportions and AUCs are fractions unless labeled per 1,000. AI and CAC share the same CCTA reference. Clinical AUC intervals and paired comparisons use DeLong's method. AUC p-values repeat across thresholds because they compare continuous scores.
-
-Diagnostic metrics, excess false positives and matched-specificity estimates use 1,000 paired bootstrap resamples. Pooled external resampling preserves center sizes. Sensitivity, specificity and accuracy comparisons use exact two-sided McNemar tests. NPV differences use 10,000 paired resamples and a centered two-sided bootstrap test with an add-one correction.
+Values and interval bounds in the clinical tables are fractions, except the explicitly named rates per 1,000. Pooled external resampling preserves the two center sizes. AUC intervals and comparisons use DeLong's method. The diagnostic measures, excess false positives and matched-specificity analysis use 1,000 paired case-bootstrap replicates. Threshold comparisons for sensitivity, specificity and accuracy use exact two-sided McNemar tests. The NPV difference uses 10,000 paired bootstrap replicates and a two-sided, centered bootstrap test with an add-one correction. AUC p-values compare continuous scores, so their values repeat across the two thresholds. The primary AI and CAC use the same CCTA-defined obstructive CAD reference.
 
 ## Model comparisons
 
@@ -23,17 +21,13 @@ Diagnostic metrics, excess false positives and matched-specificity estimates use
 | --- | --- |
 | [Table 3](tables/table3.csv) | Proposed method and five representative pretrained comparators on the full external, prospective and real-world cohorts. |
 | [S1](tables/s1.csv) and [paired AUC differences](tables/s1_paired_auc.csv) | Three matched training experiments comparing medical vs. random initialization with a 16-layer patient Transformer, mean pooling, or full-network optimization from the first epoch. The paired differences cover the full-network experiment with equal learning-rate search budgets. |
-| [S2](tables/s2.csv) | Linear classifiers for six frozen encoders, including the proposed medical encoder. Internal validation selected one of seven regularization values per classifier. |
-| [S3](tables/s3.csv) | Primary checkpoint and ten general-purpose comparators. Comparators used three seeds (17, 43, 91) and the same fixed downstream learning-rate schedule. |
+| [S2](tables/s2.csv) | The training cohort comprised 2,056 examinations. A separate linear classifier was fitted for each of six frozen encoders. One of seven regularization values was selected for each classifier using the 513 internal validation examinations. The proposed-method row describes the frozen medical encoder. |
+| [S3](tables/s3.csv) | Primary checkpoint plus ten general-purpose comparators. The latter used three seeds (17, 43, 91) and a shared fixed downstream learning-rate schedule. Under the primary training regimen a second run obtained 80.9%, 88.5% and 85.7% AUC on pooled external, prospective and real-world examinations. |
 | [S4](tables/s4.csv) | CT-specific models and three separately trained ViT-B/16 references. All used the common CT subset with 1,730 training, 110 validation, 328 internal testing, 747 external, 402 prospective and 2,387 real-world examinations. SuPreM used supervised CT pretraining. |
 
-Benchmark AUCs are percentages rounded to one decimal place. S1 paired AUC differences are fractions with 95% intervals from 1,000 paired bootstrap resamples.
+Benchmark AUC columns are percentages rounded to one decimal place. AUC differences in the separate S1 paired analysis are fractions with 95% intervals over 1,000 paired bootstrap replicates. Table 3 and S3 show a single selected proposed model and three-seed mean comparator AUCs under different training regimens. S1 compares each initialization within its stated regimen. In S4, fixed and validation-selected learning rates that gave the same selected runs are combined. CT models and slice-based references differed in input representation and optimization budget. AUC differences between Table 3 and S4 also reflect different training/test cohorts and protocols.
 
-Table 3 and S3 report one selected primary checkpoint and three-seed comparator means under different training regimens. A separate primary-model run, outside the S3 CSV, yielded AUCs of 80.9% (pooled external), 88.5% (prospective) and 85.7% (real-world).
-
-S4 uses different cohorts and protocols from Table 3. It combines fixed and validation-selected learning rates when both selected the same runs. CT models and slice-based references differed in input representation and optimization budget.
-
-Parameter counts include the encoder and classifier in millions. Hours cover downstream training and validation per selected run, averaged across seeds where applicable. They exclude pretraining, unselected searches and inference.
+Parameter counts include the encoder and classifier in millions. Hours measure logged downstream training and validation for a selected run (mean per seed when applicable). They exclude pretraining and unselected searches. For the proposed model, 88.8 million parameters and 0.84 hours refer to one downstream training run. These numbers do not measure total development cost or inference latency.
 
 ## Public statistical panels
 
