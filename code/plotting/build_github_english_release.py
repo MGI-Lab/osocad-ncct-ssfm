@@ -260,7 +260,7 @@ figcaption{font-size:14px;color:var(--muted)}figcaption strong{display:block;col
 </style></head><body><main><header><h1>Obstructive coronary artery disease on routine chest CT</h1>
 <p>The OSOCAD classifier uses a self-supervised iMedImage ViT-Base/16 slice encoder and a patient-level transformer. The reference standard was obstructive coronary artery disease on coronary CT angiography.</p>
 """
-        + f'<nav aria-label="Project"><a href="{REPO}">Code and training guide</a><a href="{REPO}/blob/v2.0.0/docs/VIT_BASE.md">Model weights and inference</a><a href="#figures">Figures</a><a href="{REPO}/tree/v2.0.0/paper_plots/tables">All aggregate tables</a></nav></header>\n'
+        + f'<nav aria-label="Project"><a href="{REPO}">Code and training guide</a><a href="{REPO}/blob/main/docs/VIT_BASE.md">Model weights and inference</a><a href="#figures">Figures</a><a href="{REPO}/tree/main/paper_plots/tables">All aggregate tables</a></nav></header>\n'
         + "\n".join(blocks)
         + '\n<div id="figures"><h2>Figures</h2><p class="note">'
         + html.escape(FIGURE_NOTE)
