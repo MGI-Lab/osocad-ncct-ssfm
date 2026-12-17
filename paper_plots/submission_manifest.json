@@ -63,188 +63,188 @@
     },
     {
       "path": "paper_plots/Figure2_A.pdf",
-      "sha256": "f6e3c0160eb66902afcd4d312167a1edffee2ebb7189bc6b1a16531c9a2b6c99",
-      "bytes": 17696
+      "sha256": "c2355ccf15e76c5aae1d127131c249fb06256a21adb5aec9c039b88808a35f2a",
+      "bytes": 32210
     },
     {
       "path": "paper_plots/Figure2_A.png",
-      "sha256": "e20929d01b9fbab1eea11bbdb6360487e1618de976718d9edcf05876321dc413",
-      "bytes": 77589
+      "sha256": "52cd2c9ac9c64a7c99f80910e6826bc14b25be4c0a36b759707fbd906e35dfed",
+      "bytes": 51466
     },
     {
       "path": "paper_plots/Figure2_A.svg",
-      "sha256": "c76013f80ea26638c579a121d47eb261d1c3ae8bb8c84cdbd2decf833249adfb",
-      "bytes": 11443
+      "sha256": "726a237905814b90859e385d7b0cd6fbb14377af4827ca252e12c951a22e6777",
+      "bytes": 38542
     },
     {
       "path": "paper_plots/Figure2_B.pdf",
-      "sha256": "b69879bbca56b3b7bd197f4edf9d877752d26a922185da26c23d7db33777b8d5",
-      "bytes": 18245
+      "sha256": "d9cf9d1bb0af922017fa687b5c0b2968b8ad193868d47af300168c98e821a5b7",
+      "bytes": 34261
     },
     {
       "path": "paper_plots/Figure2_B.png",
-      "sha256": "88bab170993781ae65537a88636b59ee254ce7b0d197123f0c9b4058fcc641ab",
-      "bytes": 78472
+      "sha256": "e13f9530ed771ad4c4bd2ac292c235162e27d2b1a37343c1e3f07d72a155ce3f",
+      "bytes": 52049
     },
     {
       "path": "paper_plots/Figure2_B.svg",
-      "sha256": "521af2e9510f676f44f1dce374b39e589b2bd0afb49ce53bd3a7729197393f60",
-      "bytes": 11442
+      "sha256": "6dc086d672633fea389dc5456c484ce6186a89dccae9cb79aa90f810fb858cc7",
+      "bytes": 57108
     },
     {
       "path": "paper_plots/Figure2_C.pdf",
-      "sha256": "eb583d660fe9144a1a9416c79ebc73a59174945832740244e6c7dee78a4bc8a2",
-      "bytes": 17801
+      "sha256": "5a3497046607ac160c236e78b659c9cb68524366197833b12df8a0de4aed2646",
+      "bytes": 21413
     },
     {
       "path": "paper_plots/Figure2_C.png",
-      "sha256": "f3cf86e652205b3c781b3ab58b16b35a10b0a12484bd4a4b2d3a0fbd3aad8150",
-      "bytes": 55239
+      "sha256": "b6bf6e26f955ece1d7fe9a3e7bcf1c8efdf76c73c9ffecc6c966853d9fa65146",
+      "bytes": 37306
     },
     {
       "path": "paper_plots/Figure2_C.svg",
-      "sha256": "76da8ca2ef1e3d0216b7a63e01968a2e18f6205110e57b5465f9052fa2153e2c",
-      "bytes": 12699
+      "sha256": "c9b12303c547688488c57ea5e826e75df8ee9cf0bd551682d04c74c57e1b6c5b",
+      "bytes": 13505
     },
     {
       "path": "paper_plots/Figure2_D.pdf",
-      "sha256": "a6d5236e571c7d0cb002f0f7ef94b5f2f76a262ee36f70166bb452de7f6b248a",
-      "bytes": 17529
+      "sha256": "e54bc82caaa9b9f86e955398ab3f54263ea32655d5a0221d66ad0db3c740794f",
+      "bytes": 31203
     },
     {
       "path": "paper_plots/Figure2_D.png",
-      "sha256": "fd7bf0e46620f6835ce5fddc95343d43cba3f89e8bbcbdd8aed7888d90c646ea",
-      "bytes": 77509
+      "sha256": "362e938e87dd76871b93010bb7410b096aeb63fa4fa62d17d182fbbb52012b47",
+      "bytes": 49658
     },
     {
       "path": "paper_plots/Figure2_D.svg",
-      "sha256": "99d1168e7cae33e56b761b3a0bf9d8656eeecda73dfa0a404eedb2a0e19e07ba",
-      "bytes": 11310
+      "sha256": "b455bcc4adc4af4ef75da372368d797e4dd74db6e8bb5dd902c8a5c3f0f5b12b",
+      "bytes": 31714
     },
     {
       "path": "paper_plots/Figure2_E.pdf",
-      "sha256": "129f0ce7b9e06a2b3c305e8da16e72bf4c4cea03b3d87b072695a0bc804a80c1",
-      "bytes": 18498
+      "sha256": "44e514a2ab8a6e01cff2b0c501593a3854deb5da011a423a8052d8ec48acf8d8",
+      "bytes": 41444
     },
     {
       "path": "paper_plots/Figure2_E.png",
-      "sha256": "fee7377a9e359208957b138d5b4bdef7636e6e34eb7e5bcfcecfa978884e8f4d",
-      "bytes": 77723
+      "sha256": "fb2146e473ae02b659bce3e7d8842f5aceea3bf373d0e98f45e802a725fec7bc",
+      "bytes": 52956
     },
     {
       "path": "paper_plots/Figure2_E.svg",
-      "sha256": "31e514ff0ff21897d23fae7bc9ab400b9ea12b0e15e43436bfcacb73cc9fd2bb",
-      "bytes": 11571
+      "sha256": "1af8bc60de18fcc3de8bbbb5e251c596dad76d33ecdaf4f8c3d8c61a7a24c0af",
+      "bytes": 120664
     },
     {
       "path": "paper_plots/Figure2_F.pdf",
-      "sha256": "ef687f75f5895101ff9e0f6ba2e67b8a71ac471b9c632b33f545330b1202ff09",
-      "bytes": 19424
+      "sha256": "5fd314485a1c3592e06748a73afaa6511db9eb187138d91350c3eeb95440e08b",
+      "bytes": 23038
     },
     {
       "path": "paper_plots/Figure2_F.png",
-      "sha256": "6809ee94d0591db186575887903d5f6dd9e98174bd5f3867c51f0ddba0f9a17e",
-      "bytes": 61180
+      "sha256": "b671302f42cd6873f6c413008561cf4c473f50c511b43a34e7aea67e49038453",
+      "bytes": 51739
     },
     {
       "path": "paper_plots/Figure2_F.svg",
-      "sha256": "c25dd7b9e39fa71165432121af380bf66be237730bd9df3a6b647d197a82f187",
-      "bytes": 18037
+      "sha256": "efe86504bda952accb0238c4a40cdb85994647d40d134a7ff68800c488b6c741",
+      "bytes": 19219
     },
     {
       "path": "paper_plots/Figure3_A.pdf",
-      "sha256": "49864588e3f02bee3373fc2c19b43ba5827c5e90fe3f5b2e910397a7ed2f3058",
-      "bytes": 19580
+      "sha256": "5ef10acdaea2adcbd02626a4ac7303d585df809cd96e16056c35e6db0dbc7880",
+      "bytes": 28637
     },
     {
       "path": "paper_plots/Figure3_A.png",
-      "sha256": "14111fc6ec1be3d8864fedaaebf7b9ba507c8ecb1bb63908280c9c315e63ea84",
-      "bytes": 106315
+      "sha256": "383f05f7d7dc3a43c92ed60114c9a2fa24da785496b4f0b58be461cb6f7c7337",
+      "bytes": 47605
     },
     {
       "path": "paper_plots/Figure3_A.svg",
-      "sha256": "2b365f330dcba5adc5b4c84ad69ae7495999b0fbf9f519cdc7a289bf5f5d6351",
-      "bytes": 14953
+      "sha256": "d5563158f6c5f2784e3b687c0d28d9cc64da68da939c1f3d48320be43b2dc279",
+      "bytes": 23410
     },
     {
       "path": "paper_plots/Figure3_B.pdf",
-      "sha256": "5a9ecf50cab12bc5c11d0bdc2f7cdbc9666fa05242fbf6d83d26e2946b9102e9",
-      "bytes": 15122
+      "sha256": "3a58bafe22e4b60c88eb37eeb181fa852ccb5d9268ddaf11671769c10d952e91",
+      "bytes": 21127
     },
     {
       "path": "paper_plots/Figure3_B.png",
-      "sha256": "a920f35ce1a06bb1a4d010289d80c95255f07756a16e8703701a8d60f6d715fb",
-      "bytes": 56750
+      "sha256": "49239c59da77df42acdd9ecc0e444b2154ede61ff8d859409b5715a1689bb5b8",
+      "bytes": 27472
     },
     {
       "path": "paper_plots/Figure3_B.svg",
-      "sha256": "8da81e12690621911e4a5d25084c0876adcd529fd968ebe3f736571ba21067dc",
-      "bytes": 14519
+      "sha256": "c2ad202119cf35c778320c6e3c8fda946d6b0b584278defbfa5628b53d27754e",
+      "bytes": 14523
     },
     {
       "path": "paper_plots/Figure3_C.pdf",
-      "sha256": "689c9224c780e5db5d7d0a5ffc4b2473762251477c13b2ea039ece0ded73ef25",
-      "bytes": 19195
+      "sha256": "84b701798dfb85300aea108e087b8d093aba68b7be647499924950228252a3fa",
+      "bytes": 26265
     },
     {
       "path": "paper_plots/Figure3_C.png",
-      "sha256": "119b79dc03d6e58ac294be4af3cf519a7e96b6b52100b2c9339153b807bb1f9b",
-      "bytes": 102352
+      "sha256": "49216a774dae68aed78fd93b63e1cf4e82ef6e3b0fe44d49ec03ab60c2c695b7",
+      "bytes": 43915
     },
     {
       "path": "paper_plots/Figure3_C.svg",
-      "sha256": "66b60c9a66cb2ae4c6249d3fe600991fd0f20f0b77f73d52aeedddb09c808495",
-      "bytes": 14691
+      "sha256": "1ed60c8988d53c40c6b277631af50992d8a7c83e4763268ec490d57b04e69610",
+      "bytes": 16066
     },
     {
       "path": "paper_plots/Figure3_D.pdf",
-      "sha256": "c3658238b45da3516334c933a24417a74f9d8c0d6171aff4f94fb056e8e633ae",
-      "bytes": 14927
+      "sha256": "36d7351051621adf5840fc895674c4b388c4d25f5045d7d2eb6bfcd17ee670ea",
+      "bytes": 21237
     },
     {
       "path": "paper_plots/Figure3_D.png",
-      "sha256": "f524f3f22815b603d751965bb9d489457630fc18baf242fa53febeeaaa0ea27d",
-      "bytes": 57865
+      "sha256": "f35570c6077a142c34845b24b0ade8ab266d328e722ab59dfa7985bce6fdb3a1",
+      "bytes": 27463
     },
     {
       "path": "paper_plots/Figure3_D.svg",
-      "sha256": "0e1bda06e903ccb7e516cf7f85b9069429a0cf998a9dab619c224535693b1bfd",
-      "bytes": 14488
+      "sha256": "ff422cfcc74b022af7f91b6e6143c13db6cfe35da2ed0c13a43c18b03046d52c",
+      "bytes": 14598
     },
     {
       "path": "paper_plots/Figure3_E.pdf",
-      "sha256": "4a7a6036f28a9823425b60fc975cc5b5c82db17f8844edcceb388a688f420fba",
-      "bytes": 19939
+      "sha256": "4175ac5132123b26b3d4e7b23fc141d64b99fa65fe17afdb7599073e8cdaad98",
+      "bytes": 32892
     },
     {
       "path": "paper_plots/Figure3_E.png",
-      "sha256": "d28762224344d76df15f1a45e98e2848f4686b35e48ea8611bbbf8ed860bd77c",
-      "bytes": 101060
+      "sha256": "6b46cc7403f7165611a5369f14d8ec9e81bed21bdaf254156854c5a3cc260fe2",
+      "bytes": 47709
     },
     {
       "path": "paper_plots/Figure3_E.svg",
-      "sha256": "185ae89bce054f7f8770bd987802018f31e47971dd2add4af6ba0cae44fd6118",
-      "bytes": 15608
+      "sha256": "99e0213f146aecdc1761aa17a3bec2796f302c5a02cf93a58b779763a4114f5e",
+      "bytes": 44219
     },
     {
       "path": "paper_plots/Figure3_F.pdf",
-      "sha256": "46ec113149d58723405ddff683b3c3c824433b415503f25e58b6c6b57c2c628b",
-      "bytes": 15431
+      "sha256": "e186e54873a70ce1612ddb084d3f3e6513f4c7004e3409d2a24052186242d670",
+      "bytes": 20858
     },
     {
       "path": "paper_plots/Figure3_F.png",
-      "sha256": "7a99697b8ececbefd3b5229ceede8fad356548a4512256d7b016cb947ee91a72",
-      "bytes": 58894
+      "sha256": "e81b7ab060a8dec20be1a15d47080a8edd1e8e0f49cb5ac72feac2fb853ca371",
+      "bytes": 27403
     },
     {
       "path": "paper_plots/Figure3_F.svg",
-      "sha256": "2fbac55808ad556b1f26f207a6f5c20595d73d215698491f2c7f1d6ef938d545",
-      "bytes": 14498
+      "sha256": "109cc1685a40d0b5c61ac3cf634047faf991f48f37f08379075553356900b52a",
+      "bytes": 14582
     },
     {
       "path": "paper_plots/README.md",
-      "sha256": "f23acc949499e1a104671231953cb39b773d1f58a441bddc45ecdebd395dbc8a",
-      "bytes": 7105
+      "sha256": "4380b8ce44bcf4ca16232c7bf79801bc4d2d1026fc3bc93e79837a3309d807a9",
+      "bytes": 7140
     },
     {
       "path": "paper_plots/source_data/score_bins.csv",

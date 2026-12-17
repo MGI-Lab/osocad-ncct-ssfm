@@ -16,6 +16,8 @@ python -m pip install -r requirements-model.txt
 
 ## Single-view inference
 
+The study used TotalSegmentator to locate the heart and extract its bounding box. Within this cardiac ROI, the linear soft-tissue window had a level of 40 HU and a width of 400 HU. Values were clipped to −160 through 240 HU and mapped to 8-bit PNG slices before inference.
+
 Prepare heart ROIs in axial slice order. Supply one uint8 NumPy array of shape `(N,32,224,224)`, or use `--roi-dir` for one examination's folder of prewindowed cardiac ROI slices. For the folder input, the loader sorts files by the last numeric component of each stem, then by filename. It takes evenly spaced slice indices using the original sampling rule, repeats slices for shorter volumes, converts each slice to grayscale, and resizes it to 224 × 224 with bilinear interpolation. Each grayscale image is repeated across three channels and normalized using means (0.485, 0.456, 0.406) and standard deviations (0.229, 0.224, 0.225). The classifier accepts prepared cardiac ROIs. Acquisition, windowing and extraction of the heart must be handled before this entry point.
 
 ```bash

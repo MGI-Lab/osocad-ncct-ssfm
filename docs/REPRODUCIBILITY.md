@@ -25,7 +25,9 @@ Table 3 and S3 report one primary checkpoint and comparator means over three see
 
 ## Public figures and local reanalysis
 
-Figure 2a–f covers the model's diagnostic performance. Figure 3a–f compares the model with calcium scoring in the pooled external, prospective and real-world cohorts. Extended Data Figure 2a–d shows score distributions by CCTA status. The [figure directory](../paper_plots) contains each public panel as PNG, PDF and SVG. Public ROC curves and score distributions use [grouped score counts](../paper_plots/source_data/score_bins.csv). Their shapes can differ from the manuscript plots drawn from individual scores. Reported AUCs and confidence intervals come from the original participant-level calculations.
+The [figure directory](../paper_plots) contains the manuscript panels for Figure 2a–f (diagnostic performance) and Figure 3a–f (comparisons with calcium scoring). The PNGs come directly from the manuscript. PDF and SVG versions show the same plots. The ROC curves and reported AUCs use the full continuous scores.
+
+Extended Data Figure 2a–d presents [grouped score counts](../paper_plots/source_data/score_bins.csv) by CCTA status. The [aggregate plotting example](../paper_plots#plots-from-grouped-counts) uses these bins to illustrate ROC operating points. The bins alone cannot reproduce the full curves.
 
 Run these commands from the repository root to verify the release files and the two public result displays.
 

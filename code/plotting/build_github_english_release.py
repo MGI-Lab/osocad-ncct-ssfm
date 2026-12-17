@@ -31,9 +31,9 @@ NOTES = {
     "table3.csv": "AUCs are percentages. The proposed method is the reported single checkpoint. Each comparator is the mean of three training seeds. The external cohort informed earlier model development and selection of the reported model, so external comparisons are exploratory.",
 }
 FIGURE_NOTE = (
-    "Public ROC curves and score distributions are drawn from grouped score counts, so their shapes "
-    "can differ from plots of the individual study scores. AUC estimates and confidence intervals "
-    "are reported from the original participant-level analysis."
+    "Figures 2 and 3 use the manuscript panels. The ROC curves, AUCs and 95% confidence "
+    "intervals use the full scores. Extended Data Figure 2 shows grouped distributions "
+    "to protect individual examination results."
 )
 PANEL_TITLES = {
     "Figure2": (

@@ -33,13 +33,15 @@ Parameter counts include the encoder and classifier in millions. Hours measure l
 
 | Panels (PDF previews) | Data represented |
 | --- | --- |
-| Figure 2 [a](Figure2_A.pdf), [b](Figure2_B.pdf), [c](Figure2_C.pdf), [d](Figure2_D.pdf), [e](Figure2_E.pdf), [f](Figure2_F.pdf) | AI ROC operating points, the prespecified 0.5 threshold, and sensitivity, specificity and AUC with intervals by cohort. |
+| Figure 2 [a](Figure2_A.pdf), [b](Figure2_B.pdf), [c](Figure2_C.pdf), [d](Figure2_D.pdf), [e](Figure2_E.pdf), [f](Figure2_F.pdf) | Full ROC curves with insets and orange markers at the prespecified 0.5 threshold, and sensitivity, specificity and AUC with intervals by cohort. |
 | Figure 3 [a](Figure3_A.pdf), [b](Figure3_B.pdf), [c](Figure3_C.pdf), [d](Figure3_D.pdf), [e](Figure3_E.pdf), [f](Figure3_F.pdf) | Paired comparisons of AI against continuous gated/non-gated CAC, and sensitivity and NPV at CAC ≥100. |
 | Extended Data Figure 2 [a](ExtendedDataFigure2_A.pdf), [b](ExtendedDataFigure2_B.pdf), [c](ExtendedDataFigure2_C.pdf), [d](ExtendedDataFigure2_D.pdf) | Predicted-probability intervals by reference outcome. Heights are percentages within each outcome group. |
 
-Each panel is available as PNG, PDF and SVG with the same stem. These are public aggregate renderings. ROC lines join operating points at coarse score intervals. The displayed AUC and its interval use all continuous scores from the underlying clinical analysis. Extended Data Figure 2 shows grouped distributions in place of the manuscript's individual examination marks. Each [score interval](source_data/score_bins.csv) contains at least five examinations from each reference-outcome group. Bins include their lower bound and exclude the upper bound, except the final AI bin includes 1.0.
+The PNGs for Figures 2 and 3 are the panels embedded in the manuscript. The PDF and SVG files export the same statistical plots as vectors. The ROC curves, AUCs and confidence intervals use the full continuous scores. The plots contain no patient identifiers or individual score labels.
 
-The published tables contain aggregate estimates from the locked clinical analysis and manuscript benchmark tables. Confusion counts suffice to check the reported thresholded point estimates. Exact score ranks, paired case decisions, resampling intervals and paired p-values need restricted inputs and cannot be reconstructed from these aggregate exports. The public renderer draws only the supplied bins, summaries and intervals.
+Extended Data Figure 2 shows grouped distributions in place of the manuscript's individual examination marks. Each [score interval](source_data/score_bins.csv) contains at least five examinations from each reference-outcome group. Bins include their lower bound and exclude the upper bound, except the final AI bin includes 1.0.
+
+The confusion counts suffice to check the reported thresholded point estimates. Recomputing full ROC curves, resampling intervals and paired p-values from the original examinations requires restricted inputs.
 
 From the repository root, verify the published assets using the Python standard library:
 
@@ -47,8 +49,10 @@ From the repository root, verify the published assets using the Python standard 
 python code/validation/verify_v2_aggregates.py
 ```
 
-To redraw all 16 panels, install Matplotlib (3.11.1 for the supplied renders) and NumPy, then run:
+## Plots from grouped counts
+
+The following command generates a separate set of 16 plots from the public CSVs using Matplotlib and NumPy. Its ROC lines connect the available bin boundaries. Their areas can differ from the full-score AUCs in the legends. Use the files linked above for the manuscript figures.
 
 ```sh
-python code/plotting/render_public_panels.py --output outputs/regenerated_panels
+python code/plotting/render_public_panels.py --output outputs/grouped_panels
 ```

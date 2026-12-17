@@ -80,7 +80,7 @@ Supplementary comparisons cover [matched medical and random initialization](pape
 
 ### Figures
 
-Public ROC curves and score distributions are drawn from grouped score counts, so their shapes can differ from plots of the individual study scores. AUC estimates and confidence intervals are reported from the original participant-level analysis. [Grouped score counts](paper_plots/source_data/score_bins.csv)
+Figures 2 and 3 use the manuscript panels. The ROC curves, AUCs and 95% confidence intervals use the full scores. Extended Data Figure 2 shows grouped distributions to protect individual examination results. [Grouped score counts](paper_plots/source_data/score_bins.csv)
 
 #### Figure 2
 

@@ -1,4 +1,4 @@
-"""Render the 16 public statistical panels exclusively from shipped aggregate CSVs."""
+"""Draw grouped examples from public CSVs. Full-score manuscript plots are in paper_plots/."""
 import argparse
 import csv
 from pathlib import Path
@@ -136,6 +136,8 @@ def draw_panel(kind, cohort, data):
 
 
 def render(output):
+    if output.resolve().is_relative_to(PLOTS.resolve()):
+        raise ValueError("Choose an output directory outside paper_plots to protect the manuscript panels.")
     output.mkdir(parents=True, exist_ok=True)
     bins = {}
     for r in read(PLOTS / "source_data" / "score_bins.csv"):
@@ -157,5 +159,5 @@ def render(output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True, help="Directory for regenerated panels")
+    parser.add_argument("--output", type=Path, required=True, help="Directory for grouped examples")
     render(parser.parse_args().output)
