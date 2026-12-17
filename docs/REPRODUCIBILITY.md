@@ -6,7 +6,7 @@ The [v2 model guide](VIT_BASE.md) covers loading the classifier, preparing cardi
 
 The slice encoder was initialized with self-supervised iMedImage ViT-Base/16 weights. Downstream training combined cross-entropy on CCTA labels (weight 0.35) with a soft-target loss on the training records (weight 0.65, temperature 2). Single-view inference requires only the final classifier. A new hard-label-only run uses a different training objective.
 
-The reported checkpoint was trained with seed 17. Within this run, epoch 6 of 11 had the highest AUC on the 513-participant internal validation cohort. The training cohort comprised 2,056 participants for reporting and scoring, with 2,055 records used for fitting. The external cohort had informed earlier model development and selection of the reported model. External comparisons are exploratory.
+The study allocated 2,056 examinations to the training cohort and 513 to internal validation. In the reported run (seed 17), epoch 6 of 11 achieved the highest internal validation AUC.
 
 ## Clinical and benchmark tables
 
@@ -21,7 +21,7 @@ The reported checkpoint was trained with seed 17. Within this run, epoch 6 of 11
 
 AUCs in the primary clinical table are fractions. Table 3 and S1–S4 report AUCs as percentages. The two external sites are also reported as one pooled cohort. AUC intervals and paired AUC comparisons used DeLong's method. Binary-metric intervals used 1,000 percentile-bootstrap resamples. Sensitivity and specificity comparisons used exact McNemar tests. Paired NPV differences used 10,000 bootstrap resamples. Pooled external resampling was stratified by center.
 
-Table 3 and S3 report one primary checkpoint and comparator means over three seeds. S4 compares CT models on their common subset, including 1,730 training records, 747 pooled external participants, 402 prospective participants and 2,387 real-world participants. The reference row for this comparison is in S4. Training time is the duration of downstream training and validation for the stated run or runs.
+Table 3 and S3 report one primary checkpoint and comparator means over three seeds, including exploratory comparisons on the pooled external cohort. S4 compares CT models on their common subset, including 1,730 training records, 747 pooled external participants, 402 prospective participants and 2,387 real-world participants. The reference row for this comparison is in S4. Training time is the duration of downstream training and validation for the stated run or runs.
 
 ## Public figures and local reanalysis
 

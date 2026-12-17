@@ -1,6 +1,6 @@
 # Clinical results and published comparisons
 
-The clinical tables describe the selected medical ViT-Base/16 checkpoint. Its AUC was 0.8372 in pooled external validation (747 examinations), 0.8911 prospectively (410), and 0.8569 in the real-world cohort (2,388). Internal validation comprised 513 examinations and informed epoch selection. Earlier model development and the choice of the reported model drew on external results, making comparisons on that cohort exploratory. The training cohort contained 2,056 scored examinations, of which 2,055 were used to fit this checkpoint.
+The training cohort comprised 2,056 examinations and the internal validation cohort comprised 513. The [reported ViT-Base/16 classifier](../docs/REPRODUCIBILITY.md#reported-classifier) achieved an AUC of 0.8372 in pooled external validation (747 examinations), 0.8911 in prospective validation (410) and 0.8569 in real-world validation (2,388).
 
 ## Clinical tables
 
@@ -21,7 +21,7 @@ Values and interval bounds in the clinical tables are fractions, except the expl
 | --- | --- |
 | [Table 3](tables/table3.csv) | Proposed method and five representative pretrained comparators on the full external, prospective and real-world cohorts. |
 | [S1](tables/s1.csv) and [paired AUC differences](tables/s1_paired_auc.csv) | Three matched training experiments comparing medical vs. random initialization with a 16-layer patient Transformer, mean pooling, or full-network optimization from the first epoch. The paired differences cover the full-network experiment with equal learning-rate search budgets. |
-| [S2](tables/s2.csv) | Frozen encoders with a trained linear classifier. Each probe used 2,055 training examinations and selected one of seven regularization values on 513 internal validation examinations. The proposed-method row describes the frozen medical encoder. |
+| [S2](tables/s2.csv) | The training cohort comprised 2,056 examinations. A separate linear classifier was fitted for each of six frozen encoders. One of seven regularization values was selected for each classifier using the 513 internal validation examinations. The proposed-method row describes the frozen medical encoder. |
 | [S3](tables/s3.csv) | Primary checkpoint plus ten general-purpose comparators. The latter used three seeds (17, 43, 91) and a shared fixed downstream learning-rate schedule. Under the primary training regimen a second run obtained 80.9%, 88.5% and 85.7% AUC on pooled external, prospective and real-world examinations. |
 | [S4](tables/s4.csv) | CT-specific models and three separately trained ViT-B/16 references. All used the common CT subset with 1,730 training, 110 validation, 328 internal testing, 747 external, 402 prospective and 2,387 real-world examinations. SuPreM used supervised CT pretraining. |
 

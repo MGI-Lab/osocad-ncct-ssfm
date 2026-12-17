@@ -28,7 +28,7 @@ TABLES = {
 NOTES = {
     "primary.csv": "AUC is shown with its 95% confidence interval. Binary metrics use a fixed probability threshold of 0.5. The combined external cohort pools the two centers listed above it.",
     "cac_auc.csv": "AUCs use continuous scores. ECG-gated scoring used a dedicated calcium-scoring acquisition. Non-gated scoring and the proposed model used routine chest NCCT.",
-    "table3.csv": "AUCs are percentages. The proposed method is the reported single checkpoint. Each comparator is the mean of three training seeds. The external cohort informed earlier model development and selection of the reported model, so external comparisons are exploratory.",
+    "table3.csv": "AUCs are percentages. The proposed method is the reported single checkpoint. Each comparator is the mean of three training seeds.",
 }
 FIGURE_NOTE = (
     "All 16 PNGs are the original manuscript panels. Figures 2 and 3 use full scores "

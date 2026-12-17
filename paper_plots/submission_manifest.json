@@ -203,8 +203,8 @@
     },
     {
       "path": "paper_plots/README.md",
-      "sha256": "b0d8d3409fea2d23436f9fb4df2acc7ebfb09146310dc04d96ba1a1c8d1ce616",
-      "bytes": 7252
+      "sha256": "f8a27434aa0e16b0f6e155eebdbafbe964aacf5cf958ead04aec899fd0a1ca4e",
+      "bytes": 7118
     },
     {
       "path": "paper_plots/source_data/score_bins.csv",

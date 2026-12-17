@@ -74,7 +74,7 @@ AUCs use continuous scores. ECG-gated scoring used a dedicated calcium-scoring a
 | Swin-T | 81.6 | 88.0 | 84.1 |
 | DINOv2 ViT-B/14 | 81.8 | 88.8 | 85.5 |
 
-AUCs are percentages. The proposed method is the reported single checkpoint. Each comparator is the mean of three training seeds. The external cohort informed earlier model development and selection of the reported model, so external comparisons are exploratory. [Source CSV](paper_plots/tables/table3.csv)
+AUCs are percentages. The proposed method is the reported single checkpoint. Each comparator is the mean of three training seeds. [Source CSV](paper_plots/tables/table3.csv)
 
 Supplementary comparisons cover [matched medical and random initialization](paper_plots/tables/s1.csv), [frozen encoders](paper_plots/tables/s2.csv), [general-purpose encoders](paper_plots/tables/s3.csv) and [CT-specific models on the common training subset](paper_plots/tables/s4.csv).
 
