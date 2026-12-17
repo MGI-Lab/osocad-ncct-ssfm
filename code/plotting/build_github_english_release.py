@@ -26,14 +26,13 @@ TABLES = {
     "table3.csv": "Comparison with existing pretrained models",
 }
 NOTES = {
-    "primary.csv": "AUC is shown with its 95% confidence interval. Binary metrics use a fixed probability threshold of 0.5. The combined external cohort pools the two centers listed above it.",
-    "cac_auc.csv": "AUCs use continuous scores. ECG-gated scoring used a dedicated calcium-scoring acquisition. Non-gated scoring and the proposed model used routine chest NCCT.",
-    "table3.csv": "AUCs are percentages. The proposed method is the reported single checkpoint. Each comparator is the mean of three training seeds.",
+    "primary.csv": "Binary metrics use the prespecified threshold of 0.5. The combined external cohort pools both centers.",
+    "cac_auc.csv": "AUCs use continuous scores. ECG-gated scoring used a dedicated scan. Non-gated scoring and the AI model used routine chest NCCT.",
+    "table3.csv": "AUCs represent one checkpoint for the proposed model and the mean across three seeds for each comparator.",
 }
 FIGURE_NOTE = (
-    "All 16 PNGs are the original manuscript panels. Figures 2 and 3 use full scores "
-    "for the ROC curves, AUCs and 95% confidence intervals. Extended Data Figure 2 "
-    "shows predicted probabilities by patient index, colored by CCTA status."
+    "All 16 PNGs come from the manuscript. Figures 2 and 3 use full ROC curves. "
+    "Extended Data Figure 2 shows predicted probabilities by patient index and CCTA status."
 )
 PANEL_TITLES = {
     "Figure2": (
@@ -171,7 +170,7 @@ def generated_section(tables: dict[str, list[list[str]]]) -> str:
     content += [
         "Supplementary comparisons cover [matched medical and random initialization](paper_plots/tables/s1.csv), [frozen encoders](paper_plots/tables/s2.csv), [general-purpose encoders](paper_plots/tables/s3.csv) and [CT-specific models on the common training subset](paper_plots/tables/s4.csv).",
         "### Figures",
-        FIGURE_NOTE + " [Grouped score counts](paper_plots/source_data/score_bins.csv)",
+        FIGURE_NOTE + " [Separate plotting example using grouped counts](paper_plots/README.md#plots-from-grouped-counts)",
     ]
     for group, panels in MANUSCRIPT_PANEL_GROUPS:
         content.append(f"#### {group}")
@@ -260,11 +259,11 @@ figcaption{font-size:14px;color:var(--muted)}figcaption strong{display:block;col
 </style></head><body><main><header><h1>Obstructive coronary artery disease on routine chest CT</h1>
 <p>The OSOCAD classifier uses a self-supervised iMedImage ViT-Base/16 slice encoder and a patient-level transformer. The reference standard was obstructive coronary artery disease on coronary CT angiography.</p>
 """
-        + f'<nav aria-label="Project"><a href="{REPO}">Code and training guide</a><a href="{REPO}/blob/v2.0.0/docs/VIT_BASE.md">Model weights and inference</a><a href="#figures">Figures</a><a href="{REPO}/tree/v2.0.0/paper_plots/tables">All aggregate tables</a></nav></header>\n'
+        + f'<nav aria-label="Project"><a href="{REPO}">Code</a><a href="{REPO}/blob/main/docs/VIT_BASE.md">Model guide</a><a href="#figures">Figures</a><a href="{REPO}/tree/main/paper_plots/tables">All aggregate tables</a></nav></header>\n'
         + "\n".join(blocks)
         + '\n<div id="figures"><h2>Figures</h2><p class="note">'
         + html.escape(FIGURE_NOTE)
-        + ' <a href="paper_plots/source_data/score_bins.csv">Grouped score counts</a></p>'
+        + f' <a href="{REPO}/blob/main/paper_plots/README.md#plots-from-grouped-counts">Separate plotting example using grouped counts</a></p>'
         + "\n".join(gallery)
         + f'</div><footer><a href="{REPO}/releases/tag/v2.0.0">v2.0.0 release</a> · <a href="{REPO}/releases/tag/v1.0.1">Previous manuscript release</a></footer></main></body></html>\n'
     )

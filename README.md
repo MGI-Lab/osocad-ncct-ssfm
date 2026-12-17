@@ -2,7 +2,7 @@
 
 OSOCAD estimates the probability of obstructive coronary artery disease from a routine, non-ECG-gated chest CT. The reference standard was coronary CT angiography (CCTA), with obstruction defined as at least 50% luminal stenosis in a major epicardial artery.
 
-**The revised manuscript uses a self-supervised iMedImage ViT-Base/16 slice encoder.** The classifier projects 768-dimensional slice features to 192 dimensions and aggregates 32 cardiac-region slices with a patient-level transformer. One forward pass produces the reported score. The prespecified positive threshold was 0.5.
+The classifier uses a self-supervised **iMedImage ViT-Base/16** encoder and a patient-level transformer to combine 32 cardiac-region slices into one score per examination.
 
 [Study figures and results](#manuscript-results) · [Model inputs and training guide](docs/VIT_BASE.md) · [Model and data availability](docs/AVAILABILITY.md) · [v2.0.0 release](https://github.com/MGI-Lab/osocad-ncct-ssfm/releases/tag/v2.0.0)
 
@@ -24,16 +24,7 @@ python code/inference/predict_base.py \
   --output /path/to/new_probability.npy
 ```
 
-The reported downstream training used CCTA labels and training-only soft targets. To train with that objective on an authorized dataset, use the medical encoder, the prepared image array and a manifest with training/validation roles. See the [model guide](docs/VIT_BASE.md) for generating soft targets and for the hard-label fine-tuning option.
-
-```bash
-python code/training/train_base.py \
-  --images /path/to/prepared_images.npy \
-  --manifest /path/to/train_validation_manifest.csv \
-  --encoder models/imed_vitbase_encoder.safetensors \
-  --teacher-probabilities \
-  --output-dir /path/to/new_training_run
-```
+For training with CCTA labels and soft targets, see the [manifest format and training command](docs/VIT_BASE.md#downstream-training).
 
 <!-- BEGIN APPROVED RESULTS -->
 
@@ -51,7 +42,7 @@ python code/training/train_base.py \
 | Prospective validation | 410 | 108 | 0.8911 (0.852–0.930) | 86.1 | 75.8 | 93.9 |
 | Real-world validation | 2,388 | 686 | 0.8569 (0.839–0.874) | 78.9 | 79.2 | 90.3 |
 
-AUC is shown with its 95% confidence interval. Binary metrics use a fixed probability threshold of 0.5. The combined external cohort pools the two centers listed above it. [Source CSV](paper_plots/tables/primary.csv)
+Binary metrics use the prespecified threshold of 0.5. The combined external cohort pools both centers. [Source CSV](paper_plots/tables/primary.csv)
 
 ### Comparison with coronary artery calcium scoring
 
@@ -61,7 +52,7 @@ AUC is shown with its 95% confidence interval. Binary metrics use a fixed probab
 | Prospective validation | 0.891 | 0.857 | 0.898 |
 | Real-world validation | 0.857 | 0.813 | 0.866 |
 
-AUCs use continuous scores. ECG-gated scoring used a dedicated calcium-scoring acquisition. Non-gated scoring and the proposed model used routine chest NCCT. [Source CSV](paper_plots/tables/cac_auc.csv)
+AUCs use continuous scores. ECG-gated scoring used a dedicated scan. Non-gated scoring and the AI model used routine chest NCCT. [Source CSV](paper_plots/tables/cac_auc.csv)
 
 ### Comparison with existing pretrained models
 
@@ -74,13 +65,13 @@ AUCs use continuous scores. ECG-gated scoring used a dedicated calcium-scoring a
 | Swin-T | 81.6 | 88.0 | 84.1 |
 | DINOv2 ViT-B/14 | 81.8 | 88.8 | 85.5 |
 
-AUCs are percentages. The proposed method is the reported single checkpoint. Each comparator is the mean of three training seeds. [Source CSV](paper_plots/tables/table3.csv)
+AUCs represent one checkpoint for the proposed model and the mean across three seeds for each comparator. [Source CSV](paper_plots/tables/table3.csv)
 
 Supplementary comparisons cover [matched medical and random initialization](paper_plots/tables/s1.csv), [frozen encoders](paper_plots/tables/s2.csv), [general-purpose encoders](paper_plots/tables/s3.csv) and [CT-specific models on the common training subset](paper_plots/tables/s4.csv).
 
 ### Figures
 
-All 16 PNGs are the original manuscript panels. Figures 2 and 3 use full scores for the ROC curves, AUCs and 95% confidence intervals. Extended Data Figure 2 shows predicted probabilities by patient index, colored by CCTA status. [Grouped score counts](paper_plots/source_data/score_bins.csv)
+All 16 PNGs come from the manuscript. Figures 2 and 3 use full ROC curves. Extended Data Figure 2 shows predicted probabilities by patient index and CCTA status. [Separate plotting example using grouped counts](paper_plots/README.md#plots-from-grouped-counts)
 
 #### Figure 2
 
